@@ -1,0 +1,7 @@
+# Cache d'extraction temporaire du générateur de données
+tools/.extract/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini

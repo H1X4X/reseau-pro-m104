@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Réseau Pro — Cours et exercices interactifs M103 : concevoir un réseau informatique. 13 chapitres, 87 vidéos et 65 questions de QCM corrigées.">
+  <title>Réseau Pro — Cours & Exercices M103</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M20 40a10 10 0 0 1 0-20h4m20 4a10 10 0 0 1 0 20h-4M26 32h12' stroke='white' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" aria-label="Accueil Réseau Pro">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6.5 17a4.5 4.5 0 0 1 0-9h1.2M17.5 11a4.5 4.5 0 0 1 0 9h-1.2M9 15h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text">Réseau<span>Pro</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navigation principale">
+        <a href="#/" data-nav="home">Accueil</a>
+        <a href="#/cours" data-nav="cours">Cours</a>
+        <a href="#/exercices" data-nav="exercices">Exercices</a>
+        <a href="#/videos" data-nav="videos">Vidéos</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="globalSearch" placeholder="Rechercher…" autocomplete="off" aria-label="Rechercher dans le cours">
+        </div>
+        <button class="icon-btn" id="themeBtn" title="Changer de thème" aria-label="Changer de thème">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Ouvrir le menu">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Sommaire du cours">
+      <div class="sidebar-head">
+        <span class="eyebrow">Sommaire</span>
+        <strong id="sidebarTitle">Les 4 parties</strong>
+      </div>
+      <nav id="sidebarNav"></nav>
+      <div class="sidebar-foot">
+        <div class="side-quick">
+          <a href="#/">Accueil</a><a href="#/exercices">Exercices</a><a href="#/videos">Vidéos</a>
+        </div>
+        <div class="progress-mini">
+          <div class="progress-mini-label"><span>Progression globale</span><span id="globalPct">0 %</span></div>
+          <div class="progress"><div class="progress-bar" id="globalBar"></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <main id="app" class="main" tabindex="-1"></main>
+  </div>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Réseau Pro</strong> · M103 — Concevoir un réseau informatique<br>
+      Contenu issu du support <em>Resume-Theorique-M103.pptx</em> et de la playlist YouTube du cours.
+    </div>
+    <a href="https://www.youtube.com/playlist?list=PLaGwJ6zqHsQdIDtgOi1xl53rLg3obsVcf" target="_blank" rel="noopener">Playlist YouTube ↗</a>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modal" class="modal" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>
