@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Guide de révision M103 — Réseau Pro</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 15mm 17mm;
+    @top-right { content: "RÉSEAU PRO  ·  M103"; font-family: "Segoe UI", Arial, sans-serif; font-size: 7.5pt; color: #8a97a3; letter-spacing: .08em; }
+    @bottom-left { content: "Guide de révision condensé"; font-family: "Segoe UI", Arial, sans-serif; font-size: 7.5pt; color: #8a97a3; }
+    @bottom-right { content: counter(page); font-family: "Segoe UI", Arial, sans-serif; font-size: 8pt; color: #36506b; font-weight: 600; }
+  }
+  @page :first { margin: 0; @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  html { font-size: 10pt; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #24313d;
+    line-height: 1.42;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h1, h2, h3, h4 { margin: 0; font-weight: 650; color: #16324f; line-height: 1.18; }
+  p { margin: 0 0 2.2mm; }
+  ul, ol { margin: 0 0 2.5mm; padding-left: 5.5mm; }
+  li { margin: 0 0 1.1mm; }
+  strong { color: #0f5c8c; font-weight: 650; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; background: #eef3f7; padding: 0 .8mm; border-radius: 1mm; color: #164e73; }
+
+  /* Couverture */
+  .cover { width: 210mm; height: 297mm; page-break-after: always; position: relative; overflow: hidden; background: #f7fafc; }
+  .cover .band { height: 100mm; background: linear-gradient(135deg, #12304d 0%, #1e5b8c 70%, #2b82b8 100%); color: #fff; padding: 24mm 20mm 0; }
+  .cover .kicker { font-size: 10pt; letter-spacing: .28em; text-transform: uppercase; color: #9fd4f5; font-weight: 600; }
+  .cover h1 { color: #fff; font-size: 37pt; margin: 12mm 0 4mm; letter-spacing: -.02em; }
+  .cover .sub { font-size: 15pt; color: #d8ebf8; font-weight: 400; }
+  .cover .body { padding: 16mm 20mm; }
+  .cover .lead { font-size: 12pt; color: #45586a; margin-bottom: 10mm; }
+  .cover .stats { display: flex; gap: 4mm; margin-bottom: 12mm; }
+  .cover .stat { flex: 1; background: #fff; border: 1px solid #dce6ee; border-radius: 2mm; padding: 5mm 4mm; text-align: center; }
+  .cover .stat b { display: block; font-size: 20pt; color: #1e5b8c; line-height: 1; }
+  .cover .stat span { font-size: 8pt; color: #6e7f8e; text-transform: uppercase; letter-spacing: .06em; }
+  .cover .toc { border-top: 1px solid #dce6ee; padding-top: 7mm; }
+  .cover .toc h2 { font-size: 11pt; margin-bottom: 4mm; text-transform: uppercase; letter-spacing: .1em; color: #6e7f8e; }
+  .cover .toc ol { padding-left: 6mm; font-size: 10.5pt; }
+  .cover .toc li { margin-bottom: 2mm; }
+  .cover .foot { position: absolute; bottom: 18mm; left: 20mm; right: 20mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: #8a97a3; border-top: 1px solid #dce6ee; padding-top: 4mm; }
+
+  /* Structure */
+  .page-break { break-before: page; page-break-before: always; }
+  .part { break-before: page; page-break-before: always; padding-top: 8mm; }
+  .part .num { font-size: 44pt; color: #cfe0ee; font-weight: 700; line-height: .9; }
+  .part h2 { font-size: 24pt; margin: 3mm 0 5mm; max-width: 165mm; }
+  .part .intro { font-size: 11pt; color: #526579; max-width: 160mm; }
+  .part .chapters { margin-top: 12mm; border-left: 1.5mm solid #2b82b8; padding-left: 6mm; }
+  .part .chapters div { margin-bottom: 3mm; font-size: 10.5pt; }
+  .part .chapters b { color: #16324f; }
+  h2.chap { font-size: 19pt; border-bottom: 2px solid #2b82b8; padding-bottom: 2.5mm; margin-bottom: 5mm; break-after: avoid; }
+  h2.chap .num { color: #2b82b8; font-size: 12pt; letter-spacing: .1em; display: block; margin-bottom: 1mm; text-transform: uppercase; }
+  h3 { font-size: 12pt; margin: 6mm 0 2.5mm; color: #1e5b8c; break-after: avoid; }
+  h4 { font-size: 10.5pt; margin: 4mm 0 2mm; break-after: avoid; }
+  .lead { font-size: 10.5pt; color: #526579; }
+
+  /* Tableaux */
+  table { width: 100%; border-collapse: collapse; font-size: 8.9pt; margin: 2.5mm 0 4mm; break-inside: avoid; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th { background: #1e5b8c; color: #fff; text-align: left; font-weight: 600; padding: 2mm 2.4mm; border: 1px solid #1e5b8c; }
+  td { padding: 1.8mm 2.4mm; border: 1px solid #dce6ee; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #f4f8fb; }
+  td:first-child { font-weight: 600; color: #16324f; width: 26%; }
+  table.compact { font-size: 8.4pt; }
+  table.compact td, table.compact th { padding: 1.4mm 2mm; }
+
+  /* Blocs */
+  .box { border-left: 1.4mm solid #2b82b8; background: #f1f7fb; padding: 3.5mm 4mm; margin: 4mm 0; break-inside: avoid; font-size: 9.4pt; }
+  .box .label { display: block; font-size: 8pt; text-transform: uppercase; letter-spacing: .1em; color: #1e5b8c; font-weight: 700; margin-bottom: 1.5mm; }
+  .box.warn { border-color: #e08a1e; background: #fff8ed; }
+  .box.warn .label { color: #b96a0d; }
+  .box.ok { border-color: #2f9e6e; background: #f0faf5; }
+  .box.ok .label { color: #237a56; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  .cols { display: flex; gap: 6mm; align-items: flex-start; }
+  .cols > * { flex: 1; min-width: 0; }
+  .figs { display: flex; gap: 4mm; align-items: center; justify-content: center; flex-wrap: wrap; margin: 3mm 0; }
+  figure { margin: 3mm 0 4mm; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 52mm; object-fit: contain; border: 1px solid #e2eaf0; border-radius: 1mm; background: #fff; }
+  figcaption { font-size: 8pt; color: #748593; margin-top: 1.5mm; }
+  figure.wide img { max-height: 38mm; }
+  .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 3mm 0 4mm; }
+  .thumbs figure { margin: 0; }
+  .thumbs img { height: 22mm; width: 100%; object-fit: contain; }
+  .thumbs figcaption { font-size: 7.5pt; }
+  .callout { display: inline-block; background: #e8f2f9; color: #164e73; border-radius: 1mm; padding: 0 1.5mm; font-weight: 600; font-size: 8.6pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="band">
+    <div class="kicker">Réseau Pro</div>
+    <h1>Guide de révision<br>M103</h1>
+    <div class="sub">Conception &amp; administration des réseaux informatiques</div>
+  </div>
+  <div class="body">
+    <p class="lead">Une version condensée, claire et structurée du cours : l'essentiel de 265 diapositives, réécrit pour réviser vite et comprendre durablement.</p>
+    <div class="stats">
+      <div class="stat"><b>4</b><span>parties</span></div>
+      <div class="stat"><b>13</b><span>chapitres</span></div>
+      <div class="stat"><b>186</b><span>slides synthétisées</span></div>
+      <div class="stat"><b>12</b><span>leçons clés</span></div>
+    </div>
+    <div class="toc">
+      <h2>Sommaire</h2>
+      <ol>
+        <li><b>Notions de base du réseau informatique</b> — types de réseaux, Ethernet, supports, systèmes numériques</li>
+        <li><b>Modèles et protocoles de communication IP</b> — OSI/TCP-IP, commutation, adressage, services réseau</li>
+        <li><b>Application des bases de la commutation</b> — switchs, conception LAN, VLAN</li>
+        <li><b>Mise en œuvre du routage d'un réseau d'entreprise</b> — routage statique et dynamique</li>
+      </ol>
+      <p style="margin-top:5mm;font-size:9pt;color:#748593;">Compléments en fin de guide : glossaire et check-list de révision.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Document de révision — promotion M103</span><span>Édition condensée · novembre 2026</span></div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Vue d'ensemble</span>L'essentiel en une page</h2>
+  <p class="lead">Si vous ne devez retenir que douze idées, ce sont celles-ci. Chaque point est développé dans le chapitre correspondant.</p>
+  <table class="compact">
+    <thead><tr><th style="width:8%">#</th><th>Notion clé</th><th>À retenir</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Réseau</td><td>Éléments + liens qui communiquent. Un LAN Ethernet moderne utilise une <strong>topologie en étoile</strong> autour d'un switch.</td></tr>
+      <tr><td>2</td><td>Adresses</td><td><strong>MAC</strong> = physique, 48 bits, gravée sur la carte réseau. <strong>IP</strong> = logique, 32 bits (IPv4) ou 128 bits (IPv6), indépendante du matériel.</td></tr>
+      <tr><td>3</td><td>Modèles</td><td><strong>OSI</strong> = 7 couches conceptuelles, <strong>TCP/IP</strong> = 4 couches pratiques. Chaque couche a son PDU : données, segment, paquet, trame, bits.</td></tr>
+      <tr><td>4</td><td>Équipements</td><td>Hub = couche 1 (répète tout). <strong>Switch = couche 2</strong> (table MAC). <strong>Routeur = couche 3</strong> (table de routage).</td></tr>
+      <tr><td>5</td><td>Encapsulation</td><td>Données → segment (port) → paquet (IP) → trame (MAC) → bits. La réception fait l'inverse (décapsulation).</td></tr>
+      <tr><td>6</td><td>Sous-réseaux</td><td>Emprunter des bits à la partie hôte. <code>/26</code> = 62 hôtes utilisables ; <code>/30</code> = 2 hôtes. Le masque et le CIDR disent la même chose.</td></tr>
+      <tr><td>7</td><td>VLAN</td><td>Sépare les <strong>domaines de diffusion</strong> sur un même switch. <strong>802.1Q</strong> tague les trames ; un trunk transporte plusieurs VLAN sur un seul câble.</td></tr>
+      <tr><td>8</td><td>ARP</td><td>Résout une IP en MAC par broadcast en couche 2. IPv6 utilise NDP en couche 3.</td></tr>
+      <tr><td>9</td><td>DNS / DHCP</td><td>DNS : nom de domaine → IP (port 53). DHCP : attribution dynamique d'IP + masque (port 67).</td></tr>
+      <tr><td>10</td><td>Ports</td><td>HTTP 80 · HTTPS 443 · FTP 20/21 · SSH 22 · Telnet 23 · SMTP 25 · DNS 53 · DHCP 67 · POP 110 · IMAP 143.</td></tr>
+      <tr><td>11</td><td>Routage</td><td>Le routeur décapsule la trame, décrémente le TTL, puis choisit un <em>next hop</em> dans sa table. Route par défaut = <code>0.0.0.0/0</code>.</td></tr>
+      <tr><td>12</td><td>RIP / OSPF</td><td>RIP = vecteur de distance (sauts, max 15, convergence lente). OSPF = état de liaison (mises à jour rapides, plus de ressources).</td></tr>
+    </tbody>
+  </table>
+  <div class="box ok"><span class="label">Réflexes d'examen</span>
+    Devant toute question, identifiez d'abord : <b>la couche OSI concernée</b>, <b>le PDU manipulé</b>, <b>l'adresse utilisée</b> (MAC ou IP) et <b>l'équipement concerné</b> (switch ou routeur). 90 % des réponses découlent de ces quatre réflexes.
+  </div>
+</section>
+
+<section class="part">
+  <div class="num">01</div>
+  <h2>Notions de base du réseau informatique</h2>
+  <p class="intro">Avant de parler protocoles, il faut savoir de quoi est fait un réseau, comment il est organisé et comment les bits circulent. Cette partie pose les fondations : topologies, Ethernet, supports de transmission et systèmes numériques.</p>
+  <div class="chapters">
+    <div><b>Chapitre 1</b> — Les différents types de réseaux</div>
+    <div><b>Chapitre 2</b> — Les réseaux locaux et Ethernet</div>
+    <div><b>Chapitre 3</b> — Les supports de transmission</div>
+    <div><b>Chapitre 4</b> — Les systèmes numériques</div>
+  </div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Chapitre 1 · 5 h</span>Les différents types de réseaux</h2>
+  <p class="lead">Un réseau est un ensemble d'éléments reliés qui communiquent. Selon le besoin, on le décrit par son étendue, sa fonction, son architecture ou sa topologie.</p>
+
+  <h3>1.1 Définitions et composants</h3>
+  <div class="box"><span class="label">Définitions</span>
+    <p><b>Réseau</b> (Larousse) : ensemble formé de lignes ou d'éléments qui communiquent ou s'entrecroisent.</p>
+    <p><b>Réseau informatique</b> (DSI CNRS) : ensemble des moyens matériels et logiciels mis en œuvre pour assurer les communications entre ordinateurs, stations de travail et terminaux informatiques. C'est le sous-ensemble matériel d'un système informatique.</p>
+  </div>
+  <table>
+    <thead><tr><th>Composant</th><th>Rôle</th><th>Exemples</th></tr></thead>
+    <tbody>
+      <tr><td>Terminaux</td><td>Points d'accès aux extrémités du réseau</td><td>Postes fixes ou portables, serveurs d'application ou de données, imprimantes partagées, tablettes, smartphones</td></tr>
+      <tr><td>Équipements réseau</td><td>Acheminent les communications</td><td>Concentrateurs (hub), commutateurs (switch), routeurs, ponts, passerelles, modems, répéteurs, points d'accès Wi-Fi</td></tr>
+      <tr><td>Connectique</td><td>Transporte les données</td><td>Câbles cuivre, fibre optique, ondes radio, laser. Le choix dépend de la distance, de l'environnement et du budget</td></tr>
+    </tbody>
+  </table>
+  <p>Ces moyens permettent le <strong>partage de fichiers et de ressources</strong> (imprimantes), la <strong>communication</strong> (courriel, messagerie, VoIP), le <strong>travail collaboratif</strong> (documents partagés) et l'accès aux <strong>ressources en ligne</strong> (Web). Certaines ressources restent privées (maison, entreprise), d'autres sont globales (Internet).</p>
+
+  <h3>1.2 Les quatre découpages d'un réseau</h3>
+  <table class="compact">
+    <thead><tr><th>Critère</th><th>Ce que l'on regarde</th><th>Catégories courantes</th></tr></thead>
+    <tbody>
+      <tr><td>Géographique</td><td>L'étendue physique du réseau</td><td>PAN (personnel), LAN (local), MAN (métropolitain), WAN (étendu)</td></tr>
+      <tr><td>Fonctionnel</td><td>Les services offerts et les restrictions d'accès</td><td><b>Intranet</b> (interne), <b>extranet</b> (partenaires), <b>Internet</b> (public). Exemple : un lycée utilise un intranet pour les personnels, un extranet pour les notes et un site public.</td></tr>
+      <tr><td>Architectural</td><td>La répartition des fonctions de présentation, de traitement et de gestion des données</td><td>Organisation des applications (ex. architecture client/serveur)</td></tr>
+      <tr><td>Topologique</td><td>La manière dont les équipements sont interconnectés</td><td>Point-à-point, linéaire, bus, anneau, étoile, maillée (+ topologies hybrides)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.3 Les six topologies essentielles</h3>
+  <div class="thumbs">
+    <figure><img src="../assets/img/image19.png" alt="Topologie point à point"><figcaption>Point-à-point</figcaption></figure>
+    <figure><img src="../assets/img/image20.png" alt="Topologie linéaire"><figcaption>Linéaire (daisy chain)</figcaption></figure>
+    <figure><img src="../assets/img/image21.png" alt="Topologie en bus"><figcaption>Bus</figcaption></figure>
+    <figure><img src="../assets/img/image22.png" alt="Topologie en anneau"><figcaption>Anneau</figcaption></figure>
+    <figure><img src="../assets/img/image23.png" alt="Topologie en étoile"><figcaption>Étoile</figcaption></figure>
+    <figure><img src="../assets/img/image24.png" alt="Topologie maillée"><figcaption>Maillée</figcaption></figure>
+  </div>
+  <table class="compact">
+    <thead><tr><th>Topologie</th><th>Principe</th><th>Atout</th><th>Limite</th></tr></thead>
+    <tbody>
+      <tr><td>Point-à-point</td><td>Deux terminaux reliés directement (Bluetooth, câble USB, liaison entre bâtiments)</td><td>Connexion rapide et simple</td><td>Limité à 2 équipements, pas de mise à l'échelle</td></tr>
+      <tr><td>Linéaire</td><td>Équipements reliés les uns à la suite des autres</td><td>Faible coût de déploiement</td><td>Tout trafic traverse les intermédiaires ; une panne coupe la chaîne</td></tr>
+      <tr><td>Bus</td><td>Un lien partagé ; chaque hôte reçoit tout le trafic et choisit de le traiter</td><td>Peu coûteux, facile à étendre, une panne de machine n'arrête pas le réseau</td><td>Collisions, performances qui chutent avec le nombre de machines, coupure du câble = réseau coupé</td></tr>
+      <tr><td>Anneau</td><td>Boucle fermée, trafic dans un seul sens, chaque station réémet</td><td>Grande distance, peu de collisions (jeton), reconfiguration possible</td><td>Plus coûteux et complexe, tout le trafic est reçu par tous</td></tr>
+      <tr><td>Étoile</td><td>Un équipement central relie tous les hôtes</td><td>Simple à installer et à étendre, trafic coordonné ; <b>la plus courante aujourd'hui</b></td><td>Point de défaillance central, un câble par hôte</td></tr>
+      <tr><td>Maillée</td><td>Chaque équipement relié à plusieurs autres (complète ou partielle)</td><td>Pas de point de défaillance unique, chemin optimal calculable</td><td>Coût explosif en maille complète, complexité de calcul</td></tr>
+    </tbody>
+  </table>
+  <div class="box warn"><span class="label">Collision</span>
+    Une <b>collision</b> est une perte de données qui se produit lorsque deux équipements émettent en même temps sur le même support. Le bus, le hub et le Wi-Fi y sont exposés ; le switch en full-duplex les élimine.
+  </div>
+  <p><b>Corrélation utile :</b> point-à-point → PAN ; étoile → LAN ; anneau → interconnexion de bâtiments (MAN) ; maillage partiel → Internet (WAN). Les réseaux réels combinent souvent plusieurs topologies (<b>topologies hybrides</b>) pour gagner en fiabilité, en mise à l'échelle et en flexibilité.</p>
+
+  <h3>1.4 Les grandes tendances</h3>
+  <div class="cols">
+    <div>
+      <p><b>BYOD</b> (Bring Your Own Device) : les salariés utilisent leurs propres équipements. Avantages : satisfaction, coûts réduits. Risques : sécurité à repenser (l'intranet n'est plus forcément sûr), support hétérogène, aspects juridiques. <strong>Le BYOD se gère, il ne se interdit pas.</strong></p>
+      <p><b>Outils collaboratifs</b> : documents partagés, Microsoft 365, Google Workspace, visioconférence.</p>
+    </div>
+    <div>
+      <p><b>Cloud computing</b> : ressources déployées à distance, consommées à la demande.</p>
+      <p><b>Infrastructures</b> : fibre optique, Internet par satellite à faible latence (Starlink), 4G/5G pour la mobilité à haut débit.</p>
+    </div>
+  </div>
+  <div class="box ok"><span class="label">À retenir</span>Étoile = LAN, maillage = Internet, bus = collisions, anneau = jeton et un seul sens. Un réseau se catégorise de quatre façons : géographique, fonctionnelle, architecturale, topologique.</div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Chapitre 2 · 10 h</span>Les réseaux locaux : Ethernet et Wi-Fi</h2>
+  <p class="lead">Ethernet s'est imposé comme la norme des LAN : un câble à paires torsadées, un connecteur RJ-45, une topologie en étoile et des adresses MAC. Le Wi-Fi en est l'alternative sans fil.</p>
+
+  <h3>2.1 Pourquoi Ethernet ?</h3>
+  <p>Quelques alternatives subsistent pour des usages spécialisés (InfiniBand, Fibre Channel, iSCSI pour les SAN), mais Ethernet domine car les investissements massifs font évoluer la technologie, l'écosystème est vaste et les coûts restent maîtrisés. Sa particularité : une évolution <strong>rétro-compatible</strong> du débit, de 10 Mb/s à 400 Gb/s.</p>
+  <table class="compact">
+    <thead><tr><th>Année</th><th>Norme</th><th>Caractéristique majeure</th></tr></thead>
+    <tbody>
+      <tr><td>1973</td><td>Ethernet</td><td>Projet du Xerox PARC (Silicon Valley)</td></tr>
+      <tr><td>1980</td><td>Ethernet 1</td><td>10 Mbit/s</td></tr>
+      <tr><td>1983</td><td>IEEE 802.3</td><td>Bus coaxial (10BASE5 « épais », 10BASE2 « fin »), 100 connexions (30 pour le fin), 10 Mb/s sur 500 m (185 m en fin), bande de base, <b>CSMA/CD</b></td></tr>
+      <tr><td>1990</td><td>802.3i</td><td><b>Topologie en étoile</b>, câbles UTP, connecteur RJ-45, 1024 connexions, 10 Mb/s sur 100 m, CSMA/CD et full-duplex</td></tr>
+      <tr><td>1995</td><td>802.3u</td><td>Fast Ethernet : 100 Mb/s</td></tr>
+      <tr><td>1998</td><td>802.3z</td><td>Gigabit Ethernet : 1 Gb/s</td></tr>
+      <tr><td>2002 / 2006</td><td>802.3ae / 802.3an</td><td>10 Gb/s d'abord en fibre optique, puis sur cuivre torsadé</td></tr>
+      <tr><td>Aujourd'hui</td><td>—</td><td>25, 40, 100, 400 Gb/s pour les interconnexions</td></tr>
+    </tbody>
+  </table>
+  <p><b>CSMA/CD</b> (Carrier Sense Multiple Access with Collision Detection) : chaque équipement écoute la voie avant d'émettre et gère les collisions dues à la latence entre hôtes éloignés.</p>
+
+  <h3>2.2 L'adresse MAC : l'adressage physique</h3>
+  <div class="cols">
+    <div>
+      <p>Chaque carte d'interface réseau (<b>NIC</b>) possède une adresse MAC <strong>unique au monde</strong> gravée dans le matériel. Un équipement connecté par sa carte réseau est un <b>hôte</b>. Les données échangées à l'aide de ces adresses sont des <strong>trames</strong> : on parle d'<b>adressage physique</b>.</p>
+      <p>L'adresse fait <b>48 bits</b> : 24 bits d'identifiant du constructeur (<b>OUI</b>, attribué par l'IEEE) + 24 bits d'adresse unique de la carte. Elle s'écrit en hexadécimal, par exemple <code>00:1A:2B:3C:4D:5E</code>.</p>
+    </div>
+    <figure><img src="../assets/img/image30.jpeg" alt="Structure d'une adresse MAC"><figcaption>Structure des 48 bits d'une adresse MAC (slide 44)</figcaption></figure>
+  </div>
+  <table class="compact">
+    <thead><tr><th>Type d'adresse</th><th>Destination</th><th>Valeur</th></tr></thead>
+    <tbody>
+      <tr><td>Unicast</td><td>Une seule carte réseau</td><td>Adresse MAC unique de la carte</td></tr>
+      <tr><td>Broadcast</td><td>Toutes les machines du réseau</td><td>48 bits à 1 → <code>FF:FF:FF:FF:FF:FF</code> (255.255.255.255.255.255 en décimal)</td></tr>
+      <tr><td>Multicast</td><td>Un groupe sélectionné</td><td>Adresse de groupe ; la carte réseau s'abonne au groupe via l'IP</td></tr>
+    </tbody>
+  </table>
+  <p>Certains systèmes permettent de modifier l'adresse MAC par logiciel (conflit d'unicité ou confidentialité), même si elle est normalement fixe.</p>
+
+  <h3>2.3 Hub ou switch : la différence fondamentale</h3>
+  <table>
+    <thead><tr><th></th><th>Concentrateur (hub)</th><th>Commutateur (switch)</th></tr></thead>
+    <tbody>
+      <tr><td>Couche OSI</td><td>Couche 1 (physique)</td><td>Couche 2 (liaison)</td></tr>
+      <tr><td>Comportement</td><td>Répète la trame vers <b>tous</b> les ports</td><td>Envoie la trame <b>uniquement au destinataire</b></td></tr>
+      <tr><td>Mécanisme</td><td>Répétition du signal, chaque hôte vérifie s'il est destinataire</td><td>Table d'adresses MAC : correspondance port ↔ MAC</td></tr>
+      <tr><td>Duplex</td><td>Half-duplex uniquement</td><td>Full-duplex (sauf présence d'un hub)</td></tr>
+      <tr><td>Collisions</td><td>Oui, avec CSMA/CD ; tempêtes de diffusion possibles</td><td>Éliminées par un canal virtuel par communication</td></tr>
+      <tr><td>Commande Cisco</td><td>—</td><td><code>show mac-address-table</code></td></tr>
+    </tbody>
+  </table>
+  <p>Le switch apprend l'adresse MAC <b>source</b> de chaque trame pour construire sa table. Si la MAC destination est inconnue, il diffuse la trame à tous les ports : c'est le <em>flooding</em>. Le hub a disparu au profit du switch, plus performant et moins coûteux.</p>
+  <div class="box"><span class="label">Modes de transmission d'un switch</span>
+    <b>Cut-through (direct)</b> : transmet sans vérifier — le plus rapide, mais propage les trames erronées. <b>Store-and-forward (différé)</b> : contrôle l'intégrité (FCS) avant de transmettre — plus lent mais fiable. <b>Fragment-free (mixte)</b> : compromis. Le mode peut être automatique, choisi statistiquement selon le nombre d'erreurs.
+  </div>
+  <p><b>Half-duplex</b> : un port ne peut émettre que s'il ne reçoit pas. <b>Full-duplex</b> : émission et réception simultanées. L'<strong>autonégociation</strong> permet aux équipements de choisir le meilleur mode et la meilleure vitesse supportés par tous. Une chaîne entièrement en switch et en full-duplex supprime tout risque de collision ; la vitesse maximale est alors celle du composant le plus lent (switch, carte réseau, câble).</p>
+
+  <h3>2.4 Le Wi-Fi (IEEE 802.11)</h3>
+  <table class="compact">
+    <thead><tr><th>Année</th><th>Norme</th><th>Débit théorique</th><th>Bande / portée</th></tr></thead>
+    <tbody>
+      <tr><td>1997</td><td>802.11 initiale</td><td>2 Mbit/s</td><td>2,4 GHz ; ~20 m intérieur, ~100 m extérieur</td></tr>
+      <tr><td>1999</td><td>Évolutions 802.11</td><td colspan="2">Étape non détaillée dans le support de cours</td></tr>
+      <tr><td>2009</td><td>802.11n</td><td>450 Mbit/s</td><td>2,4 et 5 GHz ; 70 m en 2,4 GHz, 12–35 m en 5 GHz</td></tr>
+      <tr><td>2013</td><td>802.11ac</td><td>1,3 Gbit/s</td><td>Uniquement 5 GHz</td></tr>
+      <tr><td>2021</td><td>802.11ax</td><td>10 Gbit/s</td><td>2,4 et 5 GHz ; 12–35 m en intérieur</td></tr>
+    </tbody>
+  </table>
+  <p>Un <b>point d'accès</b> (AP) relie les équipements sans fil à un LAN par un câble Ethernet. Il fonctionne comme un concentrateur, en mode semi-duplex. Les équipements sans fil ne détectant pas toujours les autres émissions, la norme 802.11 utilise <strong>CSMA/CA</strong> : un hôte demande l'autorisation d'émettre à l'AP, qui autorise ou refuse. Résultat : plus il y a de clients, plus le réseau ralentit.</p>
+  <div class="box ok"><span class="label">À retenir</span>Ethernet = étoile + RJ-45 + paires torsadées + MAC + trames. Hub = couche 1 et collisions. Switch = couche 2 et table MAC, full-duplex, sans collisions. Wi-Fi = AP + CSMA/CA.</div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Chapitre 3 · 10 h</span>Les supports de transmission</h2>
+  <p class="lead">Un support de transmission est le canal qui conduit un signal de son origine à sa destination avec le moins de déperdition, de dispersion ou de distorsion possible.</p>
+  <div class="cols">
+    <div>
+      <p><b>Liaison guidée</b> : avec fil (cuivre, fibre optique). <b>Liaison non guidée</b> : sans fil (ondes radio, infrarouge, satellite).</p>
+      <p><b>Signaux analogiques</b> : sons, vidéo. <b>Signaux numériques</b> : caractères, fichiers graphiques, codes informatiques.</p>
+      <p>Deux caractéristiques essentielles : l'<b>impédance caractéristique</b> et la <b>bande passante</b>. Elles déterminent le débit et la distance franchissable.</p>
+    </div>
+    <figure><img src="../assets/img/image42.png" alt="Fibre optique"><figcaption>Fibre optique : noyau et gaine optique (slide 70)</figcaption></figure>
+  </div>
+  <table class="compact">
+    <thead><tr><th>Support</th><th>Bande passante</th><th>Distance / vitesse</th><th>Avantages</th><th>Inconvénients</th></tr></thead>
+    <tbody>
+      <tr><td>Paire torsadée UTP / STP</td><td>250 MHz</td><td>100–1000 Mbit/s ; jusqu'à 1 Gb/s sur 100 m ; répéteurs tous les 1–10 km</td><td>Simple, très faible coût, souple</td><td>Atténuation, sensibilité au bruit ; blindage (STP) si nécessaire</td></tr>
+      <tr><td>Câble coaxial</td><td>350 MHz</td><td>500–5000 Mbit/s ; répéteurs tous les 2–10 km</td><td>Bonne qualité, multiplexage, peu sensible aux interférences</td><td>Plus cher, diamètre 1–1,9 cm, rigide, sensible à l'humidité</td></tr>
+      <tr><td>Fibre optique</td><td>10 GHz</td><td>10–100 Gbit/s ; 10–100 km sans répéteur</td><td>Très haut débit, immunité électromagnétique, faible atténuation, confidentialité, légèreté</td><td>Noyau fragile, sensible à l'humidité, coût plus élevé</td></tr>
+      <tr><td>Faisceaux hertziens</td><td>—</td><td>Relais tous les ~50 km (courbure terrestre)</td><td>Grande capacité à faible coût, relie des villes</td><td>Visibilité directe requise au-delà de 30 MHz, obstacles, réflexions, absorption atmosphérique</td></tr>
+      <tr><td>Infrarouge</td><td>Très faible</td><td>Quelques mètres à quelques dizaines de mètres ; 0,7–100 µm</td><td>Sans câblage, aucune autorisation de fréquence</td><td>Bloqué par les obstacles, émetteur et récepteur face à face, signal qui se dissipe vite</td></tr>
+    </tbody>
+  </table>
+  <p>La fibre se décline en <b>monomode</b>, <b>multimode à saut d'indice</b> et <b>multimode à gradient d'indice</b>. Elle transmet de la lumière plutôt que des signaux électriques, ce qui supprime les interférences. Les ondes radio en dessous de 30 MHz se réfléchissent sur l'atmosphère (trajets multiples) ; au-delà, elles se propagent en ligne droite.</p>
+  <div class="box ok"><span class="label">À retenir</span>Cuivre = électrique et sensible au bruit. Fibre = lumière, longue distance et immunité. Radio = ligne de visée et relais. Infrarouge = très courte portée.</div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Chapitre 4 · 5 h</span>Les systèmes numériques</h2>
+  <p class="lead">Les données circulent sous forme de bits. Savoir convertir binaire, octal, décimal et hexadécimal est indispensable pour lire une adresse MAC ou un masque réseau.</p>
+
+  <h3>4.1 Bases de numérotation</h3>
+  <p>Dans une base <em>B</em>, un nombre s'écrit comme une suite de chiffres (symboles 0 à 9, puis A, B, C… au-delà) et vaut :</p>
+  <div class="box"><span class="label">Formule générale</span><code>(d<sub>n</sub> d<sub>n-1</sub> … d<sub>1</sub> d<sub>0</sub>)<sub>B</sub> = Σ d<sub>i</sub> × B<sup>i</sup></code>
+    <p>Exemple décimal : 1234 = 1×10³ + 2×10² + 3×10¹ + 4×10⁰.</p>
+  </div>
+  <table class="compact">
+    <thead><tr><th>Base</th><th>Symboles</th><th>Regroupement binaire</th><th>Exemple</th></tr></thead>
+    <tbody>
+      <tr><td>Binaire (2)</td><td>0, 1</td><td>1 bit</td><td><code>101011₂</code></td></tr>
+      <tr><td>Octale (8)</td><td>0 à 7</td><td>1 chiffre = 3 bits</td><td><code>23145₈</code></td></tr>
+      <tr><td>Décimale (10)</td><td>0 à 9</td><td>—</td><td><code>9829₁₀</code></td></tr>
+      <tr><td>Hexadécimale (16)</td><td>0 à 9, A à F</td><td>1 chiffre = 4 bits</td><td><code>A5BE2₁₆</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>4.2 Conversions corrigées</h3>
+  <div class="cols">
+    <div>
+      <p><b>Binaire → décimal</b><br><code>101011₂ = 1×2⁵ + 0×2⁴ + 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 32 + 8 + 2 + 1 = 43₁₀</code></p>
+      <p><b>Octal → décimal</b><br><code>23145₈ = 2×4096 + 3×512 + 1×64 + 4×8 + 5 = 9829₁₀</code><br>= <code>010011001100101₂</code></p>
+    </div>
+    <div>
+      <p><b>Hexadécimal → décimal</b><br><code>A5BE2₁₆ = 10×16⁴ + 5×16³ + 11×16² + 14×16¹ + 2</code><br>= 655360 + 20480 + 2816 + 224 + 2 = <b>678882₁₀</b></p>
+      <p>= <code>1010 0101 1011 1110 0010₂</code></p>
+      <p class="callout">Attention : une erreur de calcul figure dans le support d'origine sur cet exemple ; la valeur corrigée est bien 678 882.</p>
+    </div>
+  </div>
+
+  <h3>4.3 Bit, octet et lisibilité</h3>
+  <p>Les bits sont regroupés par 8 en <b>octets</b>. Un octet peut représenter un caractère ASCII ou un entier de 0 à 255 ; 4 octets (32 bits) couvrent environ 4,2 milliards de valeurs ou un caractère Unicode UTF-8. Les poids des bits d'un octet sont :</p>
+  <table class="compact">
+    <thead><tr><th>Bit (de droite à gauche)</th><th>2⁰</th><th>2¹</th><th>2²</th><th>2³</th><th>2⁴</th><th>2⁵</th><th>2⁶</th><th>2⁷</th></tr></thead>
+    <tbody><tr><td>Valeur</td><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td></tr></tbody>
+  </table>
+  <p>La valeur décimale d'un octet est la <strong>somme des poids des bits à 1</strong>. Un octet s'écrit avec deux chiffres hexadécimaux : <code>11111111₂ = 255₁₀ = FF₁₆</code>.</p>
+  <div class="box ok"><span class="label">Application directe</span>
+    L'adresse de broadcast MAC contient 48 bits à 1, soit six octets <code>11111111</code> :<br>
+    • binaire : <code>11111111 11111111 11111111 11111111 11111111 11111111</code><br>
+    • décimal : <code>255.255.255.255.255.255</code><br>
+    • hexadécimal : <code>FF:FF:FF:FF:FF:FF</code>
+  </div>
+  <p>Le format hexadécimal est utilisé pour le codage des couleurs, les adresses MAC et les adresses IPv6.</p>
+</section>
+
+<section class="part">
+  <div class="num">02</div>
+  <h2>Modèles et protocoles de communication IP</h2>
+  <p class="intro">Comment une donnée voyage-t-elle d'une application à une autre à travers plusieurs réseaux ? Les modèles OSI et TCP/IP répondent à cette question en découpant la communication en couches. Viennent ensuite la commutation, l'adressage IP et les services du réseau.</p>
+  <div class="chapters">
+    <div><b>Chapitre 5</b> — Les modèles OSI et TCP/IP</div>
+    <div><b>Chapitre 6</b> — Comprendre la commutation Ethernet</div>
+    <div><b>Chapitre 7</b> — L'adressage IP et la segmentation</div>
+    <div><b>Chapitre 8</b> — Protocoles et services réseau</div>
+  </div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Chapitre 5 · 5 h</span>Les modèles OSI et TCP/IP</h2>
+  <p class="lead">Dans les années 1970, chaque constructeur avait ses propres protocoles. Deux modèles ont structuré le domaine : OSI pour décrire, TCP/IP pour fonctionner.</p>
+
+  <h3>5.1 Le modèle OSI : 7 couches</h3>
+  <p>Développé par l'<b>ISO</b> à partir de la fin des années 1970, OSI fournit un vocabulaire commun. Les couches sont descendues lors de l'émission et remontées lors de la réception, numérotées de 1 (physique) à 7 (application). Chaque couche manipule une <b>PDU</b> (Protocol Data Unit).</p>
+  <table class="compact">
+    <thead><tr><th>Couche</th><th>Rôle</th><th>PDU</th><th>Exemples</th></tr></thead>
+    <tbody>
+      <tr><td>7 · Application</td><td>Point d'accès des services réseau pour les applications</td><td>Données</td><td>HTTP, mail, annuaires,transfert de fichiers</td></tr>
+      <tr><td>6 · Présentation</td><td>Prépare les données : cryptage, encodage, compression</td><td>Données</td><td>TLS, codages</td></tr>
+      <tr><td>5 · Session</td><td>Établit, maintient, synchronise et sécurise la connexion entre deux processus</td><td>Données</td><td>Sessions semi/full-duplex, transactions</td></tr>
+      <tr><td>4 · Transport</td><td>Contrôle de flux, gestion des erreurs, transport fiable ou rapide</td><td><b>Segment</b></td><td>TCP (connecté), UDP (non connecté)</td></tr>
+      <tr><td>3 · Réseau</td><td>Routage (choix du chemin) et relayage (acheminement).</td><td><b>Paquet</b></td><td>IPv4, IPv6, ICMP, IGMP, routeur</td></tr>
+      <tr><td>2 · Liaison</td><td>Transfert entre équipements adjacents, contrôle d'accès au média via les adresses MAC, correction d'erreurs</td><td><b>Trame</b></td><td>Ethernet, switch, ARP</td></tr>
+      <tr><td>1 · Physique</td><td>Transmission effective des signaux électriques ou optiques</td><td><b>Bits</b></td><td>Câbles, fibre, hub</td></tr>
+    </tbody>
+  </table>
+  <div class="figs">
+    <figure><img src="../assets/img/image47.png" alt="Couches du modèle OSI"><figcaption>Les 7 couches du modèle OSI (slide 88)</figcaption></figure>
+    <figure class="wide"><img src="../assets/img/image50.png" alt="Encapsulation et décapsulation"><figcaption>Encapsulation / décapsulation (slide 96)</figcaption></figure>
+  </div>
+  <div class="box"><span class="label">Encapsulation</span>
+    À l'émission, les couches 1 à 4 <b>ajoutent leur en-tête</b> aux données reçues de la couche supérieure (données → segment → paquet → trame → bits). À la réception, chaque couche <b>retire son en-tête</b> (décapsulation) pour retrouver le format attendu. Les couches 5 à 7 manipulent directement les données.
+  </div>
+
+  <h3>5.2 Le modèle TCP/IP (DoD) : 4 couches</h3>
+  <p>Formalisé par le Département de la Défense américain, le modèle TCP/IP est une implémentation concrète centrée sur IP. La <b>RFC 1122</b> définit 4 couches :</p>
+  <table class="compact">
+    <thead><tr><th>Couche</th><th>Fonction</th><th>Protocoles / équipements</th></tr></thead>
+    <tbody>
+      <tr><td>Liaison</td><td>Accès au média, émission/réception des bits, adressage physique. ARP traduit une IP en MAC ( passerelle si l'IP est distante).</td><td>Ethernet, ARP, hub, switch</td></tr>
+      <tr><td>Internet</td><td>Routage des paquets entre réseaux différents</td><td><b>IP</b> (paquets + table de routage), <b>ICMP</b> (contrôle/erreurs, ping), <b>IGMP</b> (multicast), routeur</td></tr>
+      <tr><td>Transport</td><td>Liaison de bout en bout, fiable ou rapide</td><td><b>TCP</b> (three-way handshake, accusés, réordonnancement, retransmission) · <b>UDP</b> (datagrammes simples, sans connexion)</td></tr>
+      <tr><td>Application</td><td>Briques réseau pour les développeurs</td><td>HTTP, FTP, TLS/HTTPS, DNS, DHCP, SMTP, POP, IMAP, SSH</td></tr>
+    </tbody>
+  </table>
+  <p>Une requête part de la couche application de l'émetteur, descend les couches, traverse le réseau, puis remonte les couches chez le destinataire. On distingue les <b>échanges verticaux</b> (entre couches adjacentes d'une même machine) et l'<b>interaction sur couche identique</b> (les en-têtes sont traités par le même protocole chez le destinataire). Certains modèles récents séparent la liaison en deux sous-couches (support et adressage) et parlent de 5 couches.</p>
+
+  <h3>5.3 OSI vs TCP/IP : complémentaires</h3>
+  <table class="compact">
+    <thead><tr><th></th><th>OSI</th><th>TCP/IP</th></tr></thead>
+    <tbody>
+      <tr><td>Objectif</td><td>Cadre de référence commun, classification de tous les protocoles</td><td>Solution pratique d'interconnexion, standardisation autour de protocoles définis</td></tr>
+      <tr><td>Couches</td><td>7, granularité fine</td><td>4 (ou 5) ; les couches 5–7 OSI sont regroupées dans l'application</td></tr>
+      <tr><td>Statut</td><td>Modèle conceptuel, vocabulaire universel</td><td>Modèle pratique imposé par l'usage</td></tr>
+    </tbody>
+  </table>
+  <div class="box ok"><span class="label">Vocabulaire à maîtriser</span>
+    Hub = couche 1 · Switch = couche 2 · Routeur = couche 3 · Switch L3 = routage inter-VLAN · Switch L7 = décisions selon l'application (URL, cookies). OSI sert à <b>positionner</b> un équipement ou un protocole dans un échange.
+  </div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Chapitre 6 · 5 h</span>Comprendre la commutation Ethernet</h2>
+  <p class="lead">Le switch est l'équipement central du LAN. Son rôle : recevoir une trame, vérifier son intégrité, puis la transmettre au bon port grâce à sa table d'adresses MAC.</p>
+
+  <h3>6.1 De la donnée à la trame</h3>
+  <p>Les métadonnées s'empilent à chaque couche :</p>
+  <ol>
+    <li>La couche <b>transport</b> ajoute l'en-tête TCP ou UDP, qui identifie notamment le <b>port de destination</b>.</li>
+    <li>La couche <b>internet</b> ajoute l'en-tête IP avec les <b>adresses IP source et destination</b>.</li>
+    <li>La couche <b>liaison</b> ajoute ses métadonnées : adresses <b>MAC</b> source et destination → une <b>trame</b>.</li>
+    <li>À la réception, on retire successivement la trame, le paquet et le segment pour retrouver les données.</li>
+  </ol>
+  <table class="compact">
+    <thead><tr><th>Champ de la trame Ethernet</th><th>Rôle</th></tr></thead>
+    <tbody>
+      <tr><td>Préambule</td><td>Confirme que les bits reçus correspondent bien à une trame</td></tr>
+      <tr><td>SFD (Start Frame Delimiter)</td><td>Indique le début des métadonnées utiles</td></tr>
+      <tr><td>Adresse destination (MAC)</td><td>Identifie l'interface cible</td></tr>
+      <tr><td>Adresse source (MAC)</td><td>Identifie l'émetteur ; sert à alimenter la table du switch</td></tr>
+      <tr><td>Type</td><td>Protocole de couche supérieure : généralement IPv4 ou IPv6</td></tr>
+      <tr><td>Data and pad</td><td>Paquet de couche 3 + bits de bourrage pour atteindre la taille minimale de 46 octets</td></tr>
+      <tr><td>FCS (Frame Check Sequence)</td><td>Somme de contrôle : détecte une altération pendant la transmission</td></tr>
+    </tbody>
+  </table>
+  <figure class="wide"><img src="../assets/img/image56.png" alt="Format d'une trame Ethernet"><figcaption>Format d'une trame Ethernet (slide 115)</figcaption></figure>
+
+  <h3>6.2 L'algorithme du switch</h3>
+  <ol>
+    <li>Il vérifie la somme de contrôle (<b>FCS</b>) : si elle est invalide, la trame est supprimée (sauf en mode direct).</li>
+    <li>Il lit l'adresse MAC <b>source</b> et l'inscrit dans sa <b>table d'adresses</b> avec le port d'entrée.</li>
+    <li>Il lit l'adresse MAC <b>destination</b> et cherche le port correspondant dans la table.</li>
+    <li>Si l'adresse est connue : la trame est envoyée sur ce port uniquement. Sinon : elle est diffusée à tous les hôtes du sous-réseau ; la réponse de la cible alimentera la table.</li>
+    <li>Si la destination est <b>multicast</b> : seuls les hôtes abonnés reçoivent la trame. Si c'est le <b>broadcast</b> (<code>FF:FF:FF:FF:FF:FF</code>) : tous reçoivent la trame, <b>sauf l'émetteur</b>.</li>
+  </ol>
+  <figure><img src="../assets/img/image57.png" alt="Commutation par le switch"><figcaption>Commutation et table d'adresses MAC (slide 116)</figcaption></figure>
+  <div class="box"><span class="label">Modes de fonctionnement</span>Un switch peut être configuré en <b>direct</b> (cut-through, sans contrôle), <b>différé</b> (store-and-forward, avec contrôle FCS), <b>mixte</b> (fragment-free) ou en <b>mode automatique</b> : le mode est alors choisi statistiquement selon le nombre d'erreurs constatées.</div>
+
+  <h3>6.3 Domaines de collision et de diffusion</h3>
+  <table>
+    <thead><tr><th></th><th>Domaine de collision</th><th>Domaine de diffusion</th></tr></thead>
+    <tbody>
+      <tr><td>Définition</td><td>Ensemble d'interfaces NIC dans lequel deux trames peuvent entrer en collision</td><td>Ensemble des hôtes qu'un broadcast peut atteindre</td></tr>
+      <tr><td>Où le rencontre-t-on ?</td><td>LAN avec hub (tous les hôtes d'un port) ou hôtes sans fil sur le même AP</td><td>Un sous-réseau : tous les hôtes reliés au switch, mais pas ceux situés au-delà d'un routeur</td></tr>
+      <tr><td>Avec un switch</td><td>Un domaine par hôte : le problème disparaît (canal virtuel + full-duplex)</td><td>Le switch ne sépare pas les domaines de diffusion ; le routeur le fait, les VLAN aussi</td></tr>
+    </tbody>
+  </table>
+  <div class="box ok"><span class="label">À retenir</span>Le switch travaille avec des <b>trames</b> et des adresses <b>MAC</b> (couche 2). Le routeur travaille avec des <b>paquets</b> et des adresses <b>IP</b> (couche 3). Le broadcast s'arrête au routeur.</div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Chapitre 7 · 10 h</span>L'adressage IP et la segmentation</h2>
+  <p class="lead">L'adresse MAC est locale et liée au matériel. L'adresse IP est logique : elle identifie à la fois le réseau et l'hôte, et permet de communiquer entre réseaux.</p>
+
+  <h3>7.1 De l'adresse physique à l'adresse logique</h3>
+  <p>L'adressage physique pose deux problèmes : une application devrait mettre à jour l'adresse si la carte change, et les adresses MAC ne sont accessibles qu'à l'intérieur d'un réseau. L'adresse IP résout cela : elle est indépendante de la carte, de la topologie et du support. Les données échangées avec elle s'appellent des <b>paquets</b>.</p>
+  <div class="cols">
+    <div>
+      <p><b>IPv4</b> : 32 bits = 4 octets en notation décimale séparés par des points, par exemple <code>172.16.254.1</code>. La première partie identifie le réseau, le reste l'hôte. On précise le nombre de bits réseau avec le <b>CIDR</b> : <code>172.16.254.1/12</code> → réseau <code>172.16.0.0</code>, broadcast <code>172.31.255.255</code> (12 bits réseau, 20 bits hôte).</p>
+      <p>Une adresse <b>publique</b> est unique au monde et attribuée via l'IANA et des registres régionaux. Les réseaux privés utilisent trois plages :</p>
+      <table class="compact">
+        <thead><tr><th>Plage privée</th><th>CIDR</th></tr></thead>
+        <tbody><tr><td>10.0.0.0 – 10.255.255.255</td><td>/8</td></tr><tr><td>172.16.0.0 – 172.31.255.255</td><td>/12</td></tr><tr><td>192.168.0.0 – 192.168.255.255</td><td>/16</td></tr></tbody>
+      </table>
+    </div>
+    <figure><img src="../assets/img/image59.png" alt="Adresse IPv4"><figcaption>Structure d'une adresse IPv4 (slide 129)</figcaption></figure>
+  </div>
+  <p>Le paquet IPv4 contient un en-tête de <b>14 champs</b> (taille variable à cause du champ Options) et jusqu'à 65 ko de données. Le champ <b>TTL</b> limite la durée de vie du paquet à travers les routeurs.</p>
+
+  <h3>7.2 Masques et notation CIDR</h3>
+  <p>Le <b>masque de sous-réseau</b> utilise le format d'une adresse IP : les bits à <b>1</b> désignent la partie réseau, les bits à <b>0</b> la partie hôte. <code>255.248.0.0</code> = 13 bits à 1 → <code>/13</code>. Les deux notations sont équivalentes.</p>
+  <table class="compact">
+    <thead><tr><th>CIDR</th><th>Masque</th><th>Hôtes utilisables</th><th>Usage typique</th></tr></thead>
+    <tbody>
+      <tr><td>/8</td><td>255.0.0.0</td><td>16 777 214</td><td>Grand réseau privé (10.0.0.0)</td></tr>
+      <tr><td>/16</td><td>255.255.0.0</td><td>65 534</td><td>Réseau d'entreprise</td></tr>
+      <tr><td>/24</td><td>255.255.255.0</td><td>254</td><td>Sous-réseau courant</td></tr>
+      <tr><td>/26</td><td>255.255.255.192</td><td>62</td><td>4 sous-réseaux d'un /24</td></tr>
+      <tr><td>/27</td><td>255.255.255.224</td><td>30</td><td>Petit sous-réseau</td></tr>
+      <tr><td>/28</td><td>255.255.255.240</td><td>14</td><td>Direction, support</td></tr>
+      <tr><td>/29</td><td>255.255.255.248</td><td>6</td><td>Très petit service</td></tr>
+      <tr><td>/30</td><td>255.255.255.252</td><td>2</td><td>Liaison point-à-point entre routeurs</td></tr>
+    </tbody>
+  </table>
+  <div class="box"><span class="label">Règle de calcul</span>Nombre d'hôtes utilisables = <b>2<sup>bits hôte</sup> − 2</b> : la première adresse désigne le sous-réseau, la dernière est le broadcast. <code>/24</code> → 2⁸ − 2 = 254 hôtes.</div>
+
+  <h3>7.3 Segmentation : créer des sous-réseaux</h3>
+  <p>Découper un réseau permet de limiter la portée des broadcasts, de faciliter l'administration (séparation géographique ou fonctionnelle) et d'améliorer la sécurité. On <strong>emprunte un ou plusieurs bits à la partie hôte</strong> : chaque bit emprunté divise le réseau par deux.</p>
+  <p><b>Exemple</b> : un réseau <code>192.168.1.0/24</code> (254 hôtes). En empruntant 2 bits, on obtient <code>/26</code> : 4 sous-réseaux de 62 hôtes.</p>
+  <table class="compact">
+    <thead><tr><th>Sous-réseau</th><th>Adresse réseau</th><th>Premier hôte</th><th>Dernier hôte</th><th>Broadcast</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>192.168.1.0/26</td><td>192.168.1.1</td><td>192.168.1.62</td><td>192.168.1.63</td></tr>
+      <tr><td>2</td><td>192.168.1.64/26</td><td>192.168.1.65</td><td>192.168.1.126</td><td>192.168.1.127</td></tr>
+      <tr><td>3</td><td>192.168.1.128/26</td><td>192.168.1.129</td><td>192.168.1.190</td><td>192.168.1.191</td></tr>
+      <tr><td>4</td><td>192.168.1.192/26</td><td>192.168.1.193</td><td>192.168.1.254</td><td>192.168.1.255</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.4 VLSM : des sous-réseaux de tailles variables</h3>
+  <p>Avec un masque classique, tous les sous-réseaux ont la même taille : cela gaspille des adresses ou empêche d'héberger un service trop gros. Le <b>VLSM</b> (Variable Length Subnet Mask) attribue un CIDR adapté au nombre d'hôtes de chaque service, tout en respectant les découpages binaires.</p>
+  <table class="compact">
+    <thead><tr><th>Service</th><th>Machines</th><th>Bits hôte</th><th>CIDR</th><th>Exemple d'affectation</th></tr></thead>
+    <tbody>
+      <tr><td>Commerciaux</td><td>35</td><td>6</td><td>/26</td><td>192.168.1.64/26</td></tr>
+      <tr><td>Support</td><td>10</td><td>4</td><td>/28</td><td>192.168.1.48/28</td></tr>
+      <tr><td>Direction</td><td>9</td><td>4</td><td>/28</td><td>192.168.1.32/28</td></tr>
+      <tr><td>Comptabilité</td><td>5</td><td>3</td><td>/29</td><td>192.168.1.0/29</td></tr>
+    </tbody>
+  </table>
+
+  <h3>7.5 IPv6</h3>
+  <p>Publié en 1998 (RFC 2460), IPv6 répond à l'épuisement des adresses IPv4 avec une adresse de <b>128 bits</b> (16 octets) écrite en hexadécimal, des groupes de 2 octets séparés par <code>:</code>. Objectifs : espace d'adressage considérable, <b>en-tête simplifié</b> pour accélérer le traitement, qualité de service intégrée, extensions pour authentification, intégrité et confidentialité.</p>
+  <table class="compact">
+    <thead><tr><th>Partie</th><th>Taille</th><th>Rôle</th></tr></thead>
+    <tbody><tr><td>Préfixe réseau</td><td>48 bits</td><td>Identifie le réseau sur Internet</td></tr><tr><td>Sous-réseau</td><td>16 bits</td><td>Identifie le sous-réseau local (plus de 65 000 possibilités)</td></tr><tr><td>Hôte</td><td>64 bits</td><td>Identifie l'interface</td></tr></tbody>
+  </table>
+  <div class="cols">
+    <div>
+      <p>Types d'adresses (RFC 4291) : <b>loopback</b> (l'hôte lui-même), <b>link-local</b> (non routable hors du lien), <b>unicast</b> (interface unique routable), <b>anycast</b> (l'interface la plus proche répond), <b>multicast</b> (tous les destinataires abonnés reçoivent).</p>
+    </div>
+    <figure><img src="../assets/img/image62.png" alt="Adresse IPv6"><figcaption>Structure d'une adresse IPv6 (slide 133)</figcaption></figure>
+  </div>
+  <div class="box ok"><span class="label">À retenir</span>IPv4 = 32 bits, IPv6 = 128 bits. Masque = CIDR. Sous-réseau = emprunt de bits hôtes, 2<sup>n</sup>−2 adresses utiles. VLSM = tailles adaptées aux besoins.</div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Chapitre 8 · 10 h</span>Protocoles et services réseau</h2>
+  <p class="lead">La couche application de TCP/IP fournit des briques logicielles : à chaque service correspondent un protocole, un numéro de port et un protocole de transport.</p>
+
+  <h3>8.1 Client, serveur et ports</h3>
+  <p>La machine qui offre le service est le <b>serveur</b>, celle qui l'utilise est le <b>client</b>. Pour accéder à un service, le client fournit trois informations à la couche transport : l'<b>adresse IP du serveur</b>, le <b>protocole de transport</b> (TCP ou UDP) et le <b>port</b>. Un serveur pouvant offrir plusieurs services, le port identifie le service demandé.</p>
+  <p>Les <b>ports réservés</b> (0–1023) sont attribués par l'<b>IANA</b> ; au-delà de 1024, les développeurs peuvent utiliser des ports librement.</p>
+  <table class="compact">
+    <thead><tr><th>Service</th><th>Protocole</th><th>Port(s)</th><th>Fonction essentielle</th></tr></thead>
+    <tbody>
+      <tr><td>Web</td><td>HTTP / HTTPS (TLS)</td><td>80 / 443</td><td>Transferts de pages web ; HTTPS chiffre et garantit l'intégrité</td></tr>
+      <tr><td>Résolution de noms</td><td>DNS</td><td>53</td><td>Nom de domaine (FQDN) → adresse IP</td></tr>
+      <tr><td>Configuration IP</td><td>DHCP</td><td>67 (serveur)</td><td>Attribution dynamique d'IP et de masque</td></tr>
+      <tr><td>Transfert de fichiers</td><td>FTP</td><td>21 (contrôle), 20 (données)</td><td>Fichiers volumineux ; modes actif et passif</td></tr>
+      <tr><td>Courrier — envoi</td><td>SMTP</td><td>25 / 587 (chiffré)</td><td>Envoi et transfert des messages</td></tr>
+      <tr><td>Courrier — réception</td><td>POP / IMAP</td><td>110 / 995 · 143 / 993</td><td>POP télécharge et efface ; IMAP synchronise le serveur</td></tr>
+      <tr><td>Administration</td><td>Telnet / SSH</td><td>23 / 22</td><td>Terminal distant, en clair ou chiffré</td></tr>
+    </tbody>
+  </table>
+
+  <h3>8.2 DNS : le carnet d'adresses d'Internet</h3>
+  <p>Le DNS résout un nom de domaine en adresse IP. Chaque hôte connaît des <b>serveurs racines</b> qui délèguent <strong>récursivement</strong> la résolution à des serveurs plus spécifiques. Les serveurs récursifs conservent les réponses en <b>cache</b> pour économiser les requêtes suivantes.</p>
+  <table class="compact">
+    <thead><tr><th>Enregistrement</th><th>Résultat</th></tr></thead>
+    <tbody>
+      <tr><td>A</td><td>Adresse IPv4 du domaine</td></tr>
+      <tr><td>AAAA</td><td>Adresse IPv6 du domaine</td></tr>
+      <tr><td>MX</td><td>Serveurs de messagerie du domaine</td></tr>
+      <tr><td>NS</td><td>Serveurs DNS autoritatifs du domaine</td></tr>
+      <tr><td>CNAME</td><td>Alias vers un autre nom de domaine</td></tr>
+    </tbody>
+  </table>
+
+  <h3>8.3 DHCP : une IP sans configuration manuelle</h3>
+  <p>Une machine sans adresse IP diffuse en broadcast une demande sur le <b>port 67</b>. Le serveur DHCP répond avec une adresse disponible et le masque ; le client accepte la première offre. C'est indispensable en mobilité (smartphone sur un Wi-Fi, nouvelle imprimante). Une box active généralement ce service par défaut. En entreprise, un serveur dédié peut n'accepter que des machines dont l'adresse MAC est connue, ou attribuer des IP fixes à certaines MAC et des plages flottantes aux autres (ex. postes invités sur un VLAN dédié).</p>
+
+  <h3>8.4 Services de transfert et de messagerie</h3>
+  <p><b>FTP</b> utilise une connexion TCP de contrôle sur le port 21 (commandes : liste, suppression, renommage, téléchargement). En <b>mode actif</b>, le serveur ouvre la connexion de données vers le client — ce qui exige une IP publique côté client. En <b>mode passif</b>, le serveur communique le port que le client doit utiliser. L'augmentation des débits a fait préférer HTTP à FTP.</p>
+  <p>La messagerie repose sur <b>SMTP</b> (envoi), <b>POP</b> (récupération simple, efface les messages du serveur par défaut) et <b>IMAP</b> (synchronisation : suppression et renommage visibles sur tous les appareils). Les fournisseurs bloquant souvent SMTP, il faut utiliser leur serveur ; les versions chiffrées utilisent 587, 995 (POP, désormais obsolète) et 993 (IMAP).</p>
+
+  <h3>8.5 ARP, ICMP et outils de diagnostic</h3>
+  <div class="cols">
+    <div>
+      <p><b>ARP</b> (Address Resolution Protocol) résout une adresse IP en adresse MAC. La requête est un <b>broadcast de couche 2</b> reçu par tous les hôtes du domaine de diffusion ; seul l'hôte possédant l'IP répond avec sa MAC. Le résultat est conservé en <b>cache ARP</b>. L'IP interrogée est celle de la destination si elle est dans le même sous-réseau, sinon celle de la <b>passerelle</b>. Avec IPv6, c'est <b>NDP</b> qui est utilisé (couche 3).</p>
+    </div>
+    <figure><img src="../assets/img/image70.gif" alt="Fonctionnement du protocole ARP"><figcaption>Requête et réponse ARP (slide 158)</figcaption></figure>
+  </div>
+  <p><b>ICMP</b> (RFC 792) véhicule les messages de contrôle et d'erreur de la suite IP. Ce n'est pas un protocole de transport de données applicatives. Deux outils s'appuient dessus :</p>
+  <ul>
+    <li><b>Ping</b> : envoie une requête d'écho ICMP et attend la réponse ; vérifie qu'une IP ou un domaine répond et mesure le temps de réponse. <code>ping 192.168.1.1</code>, <code>ping www.google.com</code>.</li>
+    <li><b>Traceroute / tracert</b> : envoie des paquets avec un TTL croissant (1, 2, 3…). Chaque routeur décrémente le TTL ; à zéro, il renvoie une erreur ICMP <em>Time to live exceeded</em>. On découvre ainsi les routeurs du chemin un par un. <code>tracert www.google.com</code> sous Windows.</li>
+  </ul>
+  <p><b>Telnet</b> (TCP 23, depuis 1969) offre un terminal distant en texte mais transmet tout <b>en clair</b>. <b>SSH</b> (TCP 22, RFC 4251) le remplace pour l'administration distante sécurisée et les connexions machine-à-machine avec authentification par clés. Sous Windows, <b>PuTTY</b> est un client graphique courant.</p>
+  <div class="box ok"><span class="label">À retenir</span>DNS traduit le nom en IP, DHCP donne l'IP, ARP traduit l'IP en MAC, ICMP diagnose. HTTP 80 · DNS 53 · DHCP 67 · FTP 21 · SMTP 25 · SSH 22 · Telnet 23.</div>
+</section>
+
+<section class="part">
+  <div class="num">03</div>
+  <h2>Application des bases de la commutation</h2>
+  <p class="intro">On passe ici de la théorie à l'architecture : choisir les bons switchs, concevoir un LAN robuste et évolutif, puis isoler les flux avec les VLAN sans multiplier le matériel.</p>
+  <div class="chapters">
+    <div><b>Chapitre 9</b> — Types de switchs et conception d'un LAN</div>
+    <div><b>Chapitre 10</b> — Mise en œuvre et configuration des VLAN</div>
+  </div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Chapitre 9 · 10 h + 10 h</span>Types de switchs, conception et optimisation d'un LAN</h2>
+  <p class="lead">Un réseau bien conçu répond aux besoins des utilisateurs, s'appuie sur un modèle clair, est documenté, évolutif et sécurisé. Quatre exigences guident la conception : robustesse, évolutivité, sécurité et facilité d'administration.</p>
+
+  <h3>9.1 Du hub au switch multicouche</h3>
+  <table class="compact">
+    <thead><tr><th>Équipement</th><th>Couche OSI</th><th>Comportement</th></tr></thead>
+    <tbody>
+      <tr><td>Hub / concentrateur</td><td>1 — physique</td><td>Répète les trames sur tous les ports, half-duplex, collisions, CSMA/CD</td></tr>
+      <tr><td>Switch L2</td><td>2 — liaison</td><td>Aiguille les trames grâce à la table MAC ; full-duplex, canal virtuel par communication</td></tr>
+      <tr><td>Switch L3</td><td>3 — réseau</td><td>Exploite le paquet IP pour permettre la communication entre VLAN</td></tr>
+      <tr><td>Switch L7 (de contenu)</td><td>7 — application</td><td>Décide selon l'application : URL, cookies (ex. répartiteur de charge LocalDirector de Cisco)</td></tr>
+    </tbody>
+  </table>
+  <p>Dans une architecture SOHO typique, le routeur est relié au modem, puis à un switch qui connecte les postes et imprimantes ; un point d'accès ajoute le Wi-Fi. Ces trois fonctions sont souvent réunies dans une <b>box internet</b>. Le switch a deux missions : envoyer les trames aux hôtes du sous-réseau via le bon port, et transmettre les trames destinées à un autre réseau au <b>routeur-passerelle</b>.</p>
+
+  <h3>9.2 Analyse du besoin et choix de l'architecture</h3>
+  <p><b>Analyse du besoin</b> : inventaire de l'existant (recherche documentaire), interviews des utilisateurs, benchmark d'organisations comparables. On identifie les activités, les flux de données et les services à équiper. Suit la définition de l'architecture, puis la sélection du matériel, la création du diagramme réseau et enfin la mise en place.</p>
+  <div class="figs">
+    <figure><img src="../assets/img/image81.png" alt="Architecture SOHO"><figcaption>Architecture SOHO (slide 180)</figcaption></figure>
+    <figure><img src="../assets/img/image79.png" alt="Architecture hiérarchique 2 tiers"><figcaption>Architecture 2-tiers : accès + distribution (slide 181)</figcaption></figure>
+  </div>
+  <table class="compact">
+    <thead><tr><th>Architecture</th><th>Structure</th><th>Quand l'utiliser</th></tr></thead>
+    <tbody>
+      <tr><td>SOHO</td><td>Routeur + switch + point d'accès, souvent dans un seul boîtier</td><td>Peu d'équipements, proches géographiquement ; pas de séparation des flux</td></tr>
+      <tr><td>2-tiers</td><td>Couche <b>accès</b> (utilisateurs) + couche <b>distribution</b> (flux internes et vers le WAN)</td><td>Séparation géographique (un switch par étage) ou fonctionnelle ; au-delà de ~10 machines et jusqu'à ~1000</td></tr>
+      <tr><td>3-tiers</td><td>Accès + distribution + <b>cœur</b> qui interconnecte les switches de distribution</td><td>Grands réseaux (~1000 équipements) : performance, résilience, évolutivité</td></tr>
+    </tbody>
+  </table>
+  <p>La couche cœur permet aussi une <b>redondance de l'accès WAN</b> : deux routeurs, chacun connecté à un switch de cœur différent. Le trafic est réparti en fonctionnement normal et le service survit à une panne. Sur une architecture 2-tiers, on parle de « cœur effondré ».</p>
+  <figure><img src="../assets/img/image82.png" alt="Séparation LAN et DMZ"><figcaption>Séparation fonctionnelle : LAN et DMZ (slide 182)</figcaption></figure>
+  <p><b>Sélection du matériel</b> : en entreprise, un constructeur est généralement choisi (Cisco, Juniper, Huawei, Netgear) pour faciliter l'administration. La normalisation TCP/IP permet de mélanger les constructeurs, au prix d'une gestion plus complexe. Le <b>diagramme de réseau</b> est d'abord validé sans détails techniques (Lucidchart), puis complété avec le plan d'adressage et le matériel (Packet Tracer, GNS3 pour l'émulation).</p>
+
+  <h3>9.3 Optimisation et supervision</h3>
+  <p>L'optimisation est une activité de fond : les utilisateurs attendent la même disponibilité qu'à la maison et les services consomment toujours plus de bande passante. Les leviers sont la <b>segmentation</b>, la <b>QoS</b>, l'optimisation du <b>routage</b>, la <b>surveillance proactive</b> et, en dernier ressort, l'ajout de capacités.</p>
+  <div class="box"><span class="label">NMS — Network Management System</span>Il donne une vision globale : alertes et erreurs de transmission, utilisation du stockage et de la bande passante, connexions (notamment BYOD) et alertes de sécurité. Il sert à identifier les problèmes de fond et les équipements à dépanner.</div>
+  <p>L'ajout de capacités (nouveaux équipements ou matériel plus performant) est coûteux : il vient <strong>après</strong> la segmentation, la QoS, l'optimisation du routage et l'analyse des remontées du NMS. On le planifie hors heures ouvrées, avec redondance, puis on évalue son impact.</p>
+
+  <h3>9.4 Dépannage et gestion des incidents (ITIL)</h3>
+  <p>ITIL définit la gestion des incidents comme la <b>restauration d'un fonctionnement normal</b>. Objectif : rétablir le service <strong>vite</strong> — une solution temporaire rapide est préférable à une solution parfaite mais lente. La recherche de la cause relève ensuite de la gestion des problèmes.</p>
+  <ol>
+    <li>Détection et enregistrement de l'incident</li><li>Assistance initiale à l'utilisateur</li><li>Enquête et diagnostic</li><li>Résolution ou restauration</li><li>Clôture</li><li>Suivi et communication</li>
+  </ol>
+  <p>Bénéfices : impact réduit, détection et résolution plus rapides, traçabilité pour l'optimisation, meilleure satisfaction. Difficultés : résistance au changement et budget insuffisant. Outils : <b>Jira Service Management</b> (dev/ops), <b>GLPI</b> (open source : inventaire, surveillance, incidents), <b>Zendesk</b> (SaaS, tickets et base de connaissances).</p>
+  <div class="box ok"><span class="label">À retenir</span>Les 5 étapes de la conception : analyse du besoin → architecture → matériel → diagramme validé → déploiement. SOHO &lt; 10 postes, 2-tiers jusqu'à ~1000, 3-tiers au-delà. NMS = supervision ; ITIL = restauration rapide du service.</div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Chapitre 10 · 10 h</span>Mise en œuvre des VLAN</h2>
+  <p class="lead">Un LAN regroupe des hôtes proches dans un même domaine de diffusion. Les VLAN permettent de séparer ce domaine <strong>logiquement</strong> sur un même switch, sans acheter de matériel supplémentaire.</p>
+
+  <h3>10.1 Principe et avantages</h3>
+  <p>Sans VLAN, toute trame broadcast est envoyée à tous les ports physiques sauf celui de l'émetteur. Séparer les domaines de diffusion exigerait sinon plusieurs switchs. Avec des VLAN, on peut par exemple isoler les PC des enseignants de ceux des étudiants dans une même salle.</p>
+  <ul>
+    <li><b>Économie de ressources</b> : moins de machines reçoivent chaque broadcast (bande passante et processeur préservés).</li>
+    <li><b>Sécurité renforcée</b> : séparation des données sensibles et réduction des destinataires d'un broadcast.</li>
+    <li><b>Flexibilité</b> : domaines définis par fonction plutôt que par géographie (étudiants, enseignants, comptabilité, direction).</li>
+    <li><b>Diagnostic facilité</b> : la compartimentation aide à localiser les problèmes.</li>
+  </ul>
+  <table class="compact">
+    <thead><tr><th>Type de VLAN</th><th>Rôle</th></tr></thead>
+    <tbody>
+      <tr><td>Par défaut</td><td>Tous les ports non configurés ; <b>id 1</b>, qui ne peut pas être supprimé</td></tr>
+      <tr><td>D'administration / gestion</td><td>Domaine séparé pour gérer les équipements, avec priorité en cas de congestion</td></tr>
+      <tr><td>De données (accès)</td><td>Un id ≠ 1 par domaine souhaité ; les hôtes y sont associés</td></tr>
+      <tr><td>Voix</td><td>Réserve la bande passante nécessaire à la VoIP</td></tr>
+      <tr><td>Natif</td><td>Reçoit les trames <b>non taggées</b> sur un port d'agrégation 802.1Q ; id 1 par défaut</td></tr>
+    </tbody>
+  </table>
+  <p>L'administrateur associe chaque port à un VLAN via son <b>PVID</b> (Port VLAN ID). La table d'association du switch est mise à jour en conséquence.</p>
+  <figure><img src="../assets/img/image91.png" alt="Association des ports à un VLAN"><figcaption>Association des ports et PVID (slide 205)</figcaption></figure>
+
+  <h3>10.2 802.1Q, trunk et communication inter-VLAN</h3>
+  <p>Une fois les VLAN séparés, les hôtes ne peuvent communiquer par trame (couche 2) qu'à l'intérieur de leur VLAN. Pour joindre un autre VLAN, il faut passer par la <b>couche 3</b> : un routeur ou un switch L3.</p>
+  <p>La méthode simple consacre un port et un câble par VLAN sur le switch et sur le routeur. Le protocole <b>IEEE 802.1Q</b> optimise cela : un seul port configuré en <b>agrégation</b> (<em>trunk</em>) transporte tous les VLAN. Une trame destinée au trunk reçoit un en-tête contenant l'id du VLAN : elle est dite <b>taggée</b>. Le trunk peut aussi relier plusieurs switchs.</p>
+  <figure class="wide"><img src="../assets/img/image92.png" alt="Protocole 802.1Q et trame taggée"><figcaption>Trunk 802.1Q et trame taggée (slide 206)</figcaption></figure>
+  <div class="box warn"><span class="label">Attention</span>Le trafic non taggé (par exemple celui d'un point d'accès Wi-Fi) est placé dans le <b>VLAN natif</b>, id 1 par défaut. Un port non configuré appartient lui aussi au VLAN par défaut.</div>
+  <p>Un <b>switch L3</b> évite l'équipement supplémentaire : il conserve la commutation par trame dans chaque VLAN et utilise le paquet IP pour le trafic inter-VLAN. Un seul appareil assure les deux fonctions, sans goulet d'étranglement côté routeur.</p>
+
+  <h3>10.3 Commandes Cisco utiles</h3>
+  <table class="compact">
+    <thead><tr><th>Commande</th><th>Effet</th></tr></thead>
+    <tbody>
+      <tr><td><code>conf t</code></td><td>Entrer en mode configuration</td></tr>
+      <tr><td><code>vlan 200</code> puis <code>end</code></td><td>Créer le VLAN 200</td></tr>
+      <tr><td><code>show vlan</code> / <code>show vlan 200</code></td><td>Afficher tous les VLAN / un VLAN donné</td></tr>
+      <tr><td><code>int gi2</code></td><td>Configurer le port gi2</td></tr>
+      <tr><td><code>switchport mode access</code></td><td>Définir un port de données</td></tr>
+      <tr><td><code>switchport access vlan 200</code></td><td>Affecter le port au VLAN 200</td></tr>
+      <tr><td><code>int gi3</code> + <code>switchport mode trunk</code></td><td>Configurer gi3 en port d'agrégation</td></tr>
+      <tr><td><code>switchport trunk allowed vlan add 200</code></td><td>Autoriser le VLAN 200 sur le trunk</td></tr>
+      <tr><td><code>no shut</code> / <code>end</code></td><td>Activer le port / terminer la configuration</td></tr>
+      <tr><td><code>show interfaces gi2 trunk</code></td><td>Voir la configuration d'agrégation du port</td></tr>
+      <tr><td><code>switchport mode dynamic-desirable / dynamic-auto</code></td><td>Négocier activement / passivement le passage en trunk (deux ports <em>auto</em> ne négocient pas)</td></tr>
+    </tbody>
+  </table>
+  <p>Ces commandes se saisissent par console ou à distance en Telnet/SSH ; <b>Cisco Packet Tracer</b> permet de les pratiquer en simulation. Pour afficher le détail d'un port : <code>show interfaces &lt;id&gt;</code>.</p>
+  <div class="box ok"><span class="label">À retenir</span>VLAN = domaine de diffusion logique. 802.1Q = tag avec l'id VLAN. Trunk = un câble pour plusieurs VLAN. Inter-VLAN = routeur ou switch L3 (couche 3). VLAN par défaut = 1.</div>
+</section>
+
+<section class="part">
+  <div class="num">04</div>
+  <h2>Mise en œuvre du routage d'un réseau d'entreprise</h2>
+  <p class="intro">Le routage prend le relais de la commutation dès que la destination est hors du sous-réseau. Il repose sur la table de routage, des routes statiques ou dynamiques, et des protocoles comme RIP et OSPF.</p>
+  <div class="chapters">
+    <div><b>Chapitre 11</b> — Fonctionnement du routage et configuration d'un routeur</div>
+    <div><b>Chapitre 12</b> — Le routage dynamique : RIP et OSPF</div>
+  </div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Chapitre 11 · 15 h</span>Fonctionnement du routage</h2>
+  <p class="lead">La commutation achemine une trame dans un même sous-réseau (couche 2). Le routage prend le paquet IP et détermine le chemin vers le réseau du destinataire (couche 3).</p>
+
+  <h3>11.1 De la commutation au routage</h3>
+  <p>Lorsqu'une trame arrive sur une interface du routeur :</p>
+  <ol>
+    <li>Le routeur vérifie la <b>somme de contrôle FCS</b> ; si elle est invalide, la trame est jetée.</li>
+    <li>Il compare l'adresse <b>MAC destination</b> avec celle de l'interface réceptrice ; s'il n'est pas destinataire, la trame est jetée.</li>
+    <li>Il <b>décapsule</b> la trame pour récupérer le paquet IP.</li>
+    <li>Il lit et <b>décrémente le TTL</b> : à zéro, le paquet est détruit.</li>
+    <li>Il lit l'<b>IP destination</b> et consulte sa table de routage : hôte d'un sous-réseau connecté, routeur suivant, ou route par défaut.</li>
+  </ol>
+  <div class="figs">
+    <figure><img src="../assets/img/image100.png" alt="Logique de routage"><figcaption>De la commutation au routage (slide 222)</figcaption></figure>
+    <figure><img src="../assets/img/image101.png" alt="Validation de la trame et en-tête IP"><figcaption>Validation de la trame et lecture de l'en-tête IP (slide 226)</figcaption></figure>
+  </div>
+  <div class="box"><span class="label">Logique non déterministe</span>Chaque routeur décide <b>en temps réel</b>, paquet par paquet. Deux paquets vers la même destination peuvent emprunter des chemins différents si les conditions changent. TCP remet les segments en ordre et retransmet les parties manquantes ; UDP ignore les paquets perdus ou tardifs.</div>
+
+  <h3>11.2 Encapsulation selon la liaison suivante</h3>
+  <p>Si le routeur suivant est éloigné (liaison WAN), le paquet est encapsulé dans une trame adaptée à la technologie : <b>HDLC</b> ou <b>PPP</b> le plus souvent. Le routeur récepteur décapsule puis recommence la recherche du prochain saut.</p>
+  <p>Si la destination est sur un <b>réseau directement connecté</b>, le routeur crée une trame Ethernet : sa MAC en source, la MAC destination obtenue par <b>ARP</b>, le type indiquant IPv4/IPv6, et le paquet dans le champ data. Si la destination est en <b>Wi-Fi</b>, le routeur envoie la trame Ethernet au point d'accès, qui la convertit en trame <b>802.11</b> sur son canal ; le destinataire décapsule jusqu'aux données applicatives.</p>
+
+  <h3>11.3 Configuration d'un routeur</h3>
+  <p>L'emplacement dépend de l'arrivée du câble, de la fibre ou de la ligne xDSL : meubles pour une box SOHO, <b>local technique</b> près des switches de cœur/distribution en entreprise. Après câblage et alimentation, on vérifie les voyants (alimentation, liaison WAN et LAN, antennes Wi-Fi) puis on teste avec un portable en RJ45 ou un smartphone en Wi-Fi. Si la box ne suffit pas, on la configure en simple passerelle et on branche le routeur professionnel sur son port WAN. Enfin : mise à jour du micrologiciel, accès à l'interface d'administration (web ou ligne de commande) et création d'un mot de passe.</p>
+  <div class="box"><span class="label">Fonctions supplémentaires</span>
+    <b>Pare-feu</b> : filtrage des flux entrants, sortants ou routés (en SOHO, tout refuser depuis Internet et tout autoriser vers l'extérieur). Les serveurs publics sont placés en <b>DMZ</b> avec ouverture des ports nécessaires (web, mail, VPN).<br>
+    <b>Serveur DHCP</b> : IP fixes pour des MAC connues, plages flottantes pour les autres, et affectation des invités à un VLAN particulier.
+  </div>
+
+  <h3>11.4 Tables et routes statiques</h3>
+  <table class="compact">
+    <thead><tr><th>Champ</th><th>Signification</th></tr></thead>
+    <tbody>
+      <tr><td>Subnet / Destination</td><td>Réseau visé par l'entrée</td></tr>
+      <tr><td>Netmask</td><td>Masque du sous-réseau</td></tr>
+      <tr><td>Interface</td><td>Port physique de sortie</td></tr>
+      <tr><td>Next hop / Gateway</td><td>IP du routeur suivant vers lequel le paquet est adressé</td></tr>
+      <tr><td>Metric</td><td>Coût de la liaison ; en cas de plusieurs chemins, le moins coûteux est choisi</td></tr>
+    </tbody>
+  </table>
+  <p>Les <b>routes connectées</b> sont ajoutées automatiquement dès qu'une IP est attribuée à une interface activée ; elles sont prioritaires (<code>metric = 0</code>). La <b>route par défaut</b> (<code>0.0.0.0 0.0.0.0</code>) est utilisée lorsqu'aucune entrée ne correspond.</p>
+  <figure class="wide"><img src="../assets/img/image112.png" alt="Commandes de routage statique"><figcaption>Ajout de routes statiques (slide 243)</figcaption></figure>
+  <table class="compact">
+    <thead><tr><th>Commande</th><th>Effet</th></tr></thead>
+    <tbody>
+      <tr><td><code>ip route 172.16.2.0 255.255.255.0 S0/0/0</code></td><td>Atteindre 172.16.2.0/24 par l'interface de sortie S0/0/0</td></tr>
+      <tr><td><code>ip route 172.16.3.0 255.255.255.0 172.16.5.3</code></td><td>Atteindre 172.16.3.0/24 via le routeur 172.16.5.3</td></tr>
+      <tr><td><code>ip route 0.0.0.0 0.0.0.0 192.168.0.1</code></td><td>Définir la passerelle par défaut</td></tr>
+      <tr><td><code>ip route &lt;IP&gt; 255.255.255.255 &lt;next hop&gt;</code></td><td>Route vers un seul hôte</td></tr>
+      <tr><td><code>show ip route</code></td><td>Afficher la table ; les routes d'une interface désactivée n'apparaissent pas</td></tr>
+    </tbody>
+  </table>
+  <div class="box ok"><span class="label">À retenir</span>Le routeur travaille sur des <b>paquets</b> (couche 3). Il valide la trame, décrémente le TTL, puis choisit un <b>next hop</b>. Routes connectées &gt; routes statiques/dynamiques &gt; route par défaut.</div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Chapitre 12 · 15 h</span>Le routage dynamique : RIP et OSPF</h2>
+  <p class="lead">En pratique, les routeurs échangent leurs routes. Deux familles de protocoles existent : le routage à vecteur de distance (RIP) et le routage à état de liaison (OSPF).</p>
+
+  <h3>12.1 Vecteur de distance vs état de liaison</h3>
+  <table class="compact">
+    <thead><tr><th></th><th>Vecteur de distance</th><th>État de liaison</th></tr></thead>
+    <tbody>
+      <tr><td>Information échangée</td><td>Une direction (interface de sortie) + un coût (nombre de routeurs à traverser)</td><td>Des descriptions de liaisons : IP du réseau, routeur d'accès, nature (Ethernet, PPP…), coût, état</td></tr>
+      <tr><td>Fréquence</td><td>À intervalle régulier, table complète</td><td>Uniquement lors d'un changement, mises à jour seules</td></tr>
+      <tr><td>Diffusion</td><td>Broadcast (ou multicast en v2)</td><td>Multicast, retransmis immédiatement aux voisins</td></tr>
+      <tr><td>Construction de la table</td><td>Chaque routeur apprend des voisins</td><td>Chaque routeur construit sa propre table à partir des descriptions reçues</td></tr>
+      <tr><td>Points faibles</td><td>Charge réseau, convergence lente (plusieurs minutes)</td><td>CPU/mémoire importants, réglage délicat, complexité de mise en œuvre</td></tr>
+      <tr><td>Protocole typique</td><td><b>RIP</b></td><td><b>OSPF</b></td></tr>
+    </tbody>
+  </table>
+  <p>Avec le vecteur de distance, chaque routeur compare ce qu'il reçoit à sa table : il ajoute une nouvelle destination, met à jour un coût ou conserve le chemin le moins coûteux. Chaque chemin se représente comme un vecteur <em>(destination, coût)</em>.</p>
+
+  <h3>12.2 RIP : simple mais limité</h3>
+  <p><b>RIP</b> (Routing Information Protocol) utilise l'algorithme de <b>Bellman-Ford</b>, qui calcule le plus court chemin dans un graphe pondéré. Le coût est le nombre de routeurs traversés (sauts) ; au-delà de <b>15</b>, la route est invalide, <b>16</b> signifiant « inaccessible ». C'est pourquoi RIP convient aux petits réseaux.</p>
+  <table class="compact">
+    <thead><tr><th>Version</th><th>RFC</th><th>Caractéristiques</th></tr></thead>
+    <tbody>
+      <tr><td>RIPv1</td><td>1058 (1988)</td><td>Diffusion en broadcast, sans masque</td></tr>
+      <tr><td>RIPv2</td><td>2453 (1998)</td><td>Multicast <code>224.0.0.9</code>, masques de sous-réseau, authentification par mot de passe</td></tr>
+      <tr><td>RIPng</td><td>2080 (1997)</td><td>IPv6, multicast <code>FF02::9</code></td></tr>
+    </tbody>
+  </table>
+  <div class="cols">
+    <div>
+      <p><b>Configuration</b> : attribuer une IP à chaque interface (routes connectées), ajouter les routes statiques utiles, puis :</p>
+      <p><code>router rip</code> · <code>network &lt;réseau&gt;</code> · <code>version 2</code> · <code>no auto summary</code></p>
+      <p>Options avancées : <code>timers basic</code> (ajustement des délais) et <code>passive-interface</code> (ne pas envoyer de RIP vers un réseau ne contenant que des switchs et terminaux).</p>
+    </div>
+    <figure><img src="../assets/img/image116.png" alt="Fonctionnement de RIPv2"><figcaption>Propagation et coût RIPv2 (slide 260)</figcaption></figure>
+  </div>
+  <p>Par défaut, la table est diffusée toutes les <b>30 secondes</b>. Chaque destinataire incrémente le coût de 1 (liaison vers l'émetteur), ajoute l'entrée si la destination est nouvelle, ou la remplace si le coût est plus faible. Si R1 doit passer par R2 et R3 pour atteindre R4, il faut <b>3 mises à jour</b> : la convergence est lente.</p>
+  <div class="box warn"><span class="label">Gestion des pannes et des boucles</span>
+    En cas de panne, la valeur 16 est acceptée puis propagée de proche en proche ; un compteur de temps supprime une route sans mise à jour. Bellman-Ford étant sensible aux boucles, RIPv2 utilise : <b>count to infinity</b> (arrêt à 16), <b>split horizon</b> (ne pas renvoyer une route vers l'interface qui l'a apprise) et <b>poison reverse</b> (renvoyer l'information avec une valeur infinie).
+  </div>
+  <figure class="wide"><img src="../assets/img/image118.png" alt="Gestion des boucles dans RIP"><figcaption>Mécanismes anti-boucles (slide 262)</figcaption></figure>
+
+  <h3>12.3 OSPF : le protocole des grands réseaux</h3>
+  <p>OSPF (Open Shortest Path First) applique le routage à état de liaison : les routeurs ne diffusent que les <b>changements</b>, en <b>multicast</b>, et les relaient immédiatement. Chaque routeur dispose des mêmes descriptions de liaisons et calcule sa propre table. La convergence est rapide, mais le coût matériel (CPU, mémoire) et la complexité de configuration sont plus élevés. La granularité des mises à jour doit être réglée : trop courte, une micro-coupure provoque des changements en cascade ; trop longue, la service reste interrompu.</p>
+  <div class="box ok"><span class="label">Bilan final</span>
+    <b>RIPv2</b> : facile à déployer, adapté aux petits réseaux, mais consommateur de bande passante et lent à converger.<br>
+    <b>OSPF</b> : plus complexe et gourmand, mais réactif et adapté aux réseaux d'entreprise.<br>
+    Dans tous les cas, retenez la chaîne complète : <b>trame → paquet → IP destination → table de routage → next hop → nouvelle trame</b>.
+  </div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Annexe A</span>Glossaire express</h2>
+  <div class="cols">
+    <div>
+      <p><b>ARP</b> : protocole résolvant une adresse IPv4 en adresse MAC.</p>
+      <p><b>AP</b> : point d'accès Wi-Fi reliant les hôtes sans fil au LAN.</p>
+      <p><b>Broadcast</b> : diffusion vers tous les hôtes d'un domaine ; MAC <code>FF:FF:FF:FF:FF:FF</code>.</p>
+      <p><b>CIDR</b> : notation du nombre de bits réseau, ex. <code>/26</code>.</p>
+      <p><b>CSMA/CD</b> : gestion des collisions Ethernet (écoute + détection).</p>
+      <p><b>CSMA/CA</b> : gestion des collisions Wi-Fi (demande d'autorisation à l'AP).</p>
+      <p><b>DHCP</b> : attribution dynamique d'une IP et d'un masque.</p>
+      <p><b>DNS</b> : résolution d'un nom de domaine en adresse IP.</p>
+      <p><b>Domaine de diffusion</b> : hôtes atteignables par un broadcast sans routeur.</p>
+      <p><b>Duplex</b> : half (un sens à la fois) ou full (émission et réception simultanées).</p>
+      <p><b>DMZ</b> : sous-réseau abritant les serveurs accessibles depuis Internet.</p>
+      <p><b>FCS</b> : somme de contrôle d'une trame Ethernet.</p>
+      <p><b>Flooding</b> : diffusion d'une trame à tous les ports quand la MAC est inconnue.</p>
+      <p><b>Hub</b> : concentrateur de couche 1 qui répète le signal sur tous les ports.</p>
+      <p><b>ICMP</b> : messages de contrôle et d'erreur IP (ping, traceroute).</p>
+      <p><b>IP</b> : adressage logique, indépendant du matériel.</p>
+      <p><b>LAN</b> : réseau local, généralement en étoile autour d'un switch.</p>
+      <p><b>MAC</b> : adresse physique de 48 bits gravée sur la carte réseau.</p>
+      <p><b>Masque</b> : distingue les bits réseau des bits hôte dans une adresse IP.</p>
+      <p><b>Multicast</b> : diffusion vers un groupe d'hôtes abonnés.</p>
+    </div>
+    <div>
+      <p><b>NAT</b> : traduction d'adresses privées en adresse publique (fonction courante du routeur).</p>
+      <p><b>Next hop</b> : routeur suivant vers lequel est envoyé un paquet.</p>
+      <p><b>NMS</b> : système de supervision globale du réseau.</p>
+      <p><b>OSI</b> : modèle conceptuel en 7 couches.</p>
+      <p><b>PDU</b> : unité de données d'une couche (données, segment, paquet, trame, bits).</p>
+      <p><b>Ping</b> : test de connectivité utilisant les requêtes d'écho ICMP.</p>
+      <p><b>Port</b> : identifiant d'un service sur une machine (0–1023 = ports réservés).</p>
+      <p><b>RIP / OSPF</b> : protocoles de routage dynamique (distance / état de liaison).</p>
+      <p><b>Routeur</b> : équipement de couche 3 qui route les paquets entre réseaux.</p>
+      <p><b>SMTP / POP / IMAP</b> : envoi et réception des courriels.</p>
+      <p><b>SSH</b> : administration distante chiffrée (port 22).</p>
+      <p><b>Switch</b> : commutateur de couche 2 qui aiguille les trames via une table MAC.</p>
+      <p><b>Sous-réseau</b> : division d'un réseau par emprunt de bits à la partie hôte.</p>
+      <p><b>TCP / UDP</b> : transport fiable (connecté) / rapide (non connecté).</p>
+      <p><b>Trunk</b> : port d'agrégation transportant plusieurs VLAN avec 802.1Q.</p>
+      <p><b>TTL</b> : durée de vie d'un paquet, décrémentée par chaque routeur.</p>
+      <p><b>VLAN</b> : domaine de diffusion logique isolé sur un switch.</p>
+      <p><b>VLSM</b> : sous-réseaux de tailles variables selon le nombre d'hôtes.</p>
+      <p><b>WAN</b> : réseau étendu reliant plusieurs LAN.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="chap"><span class="num">Annexe B</span>Check-list de révision</h2>
+  <p class="lead">Cochez chaque point que vous savez expliquer sans notes. Si un point reste flou, revenez au chapitre indiqué.</p>
+  <table class="compact">
+    <thead><tr><th style="width:8%">☐</th><th>Compétence à maîtriser</th><th style="width:20%">Chapitre</th></tr></thead>
+    <tbody>
+      <tr><td>☐</td><td>Définir un réseau, nommer ses composants et ses quatre découpages</td><td>1</td></tr>
+      <tr><td>☐</td><td>Comparer les six topologies avec leurs avantages et limites</td><td>1</td></tr>
+      <tr><td>☐</td><td>Expliquer l'évolution d'Ethernet et la structure d'une adresse MAC</td><td>2</td></tr>
+      <tr><td>☐</td><td>Opposer hub et switch ; expliquer les modes de transmission et le duplex</td><td>2, 6, 9</td></tr>
+      <tr><td>☐</td><td>Comparer cuivre, coaxial, fibre, radio et infrarouge</td><td>3</td></tr>
+      <tr><td>☐</td><td>Convertir entre binaire, octal, décimal et hexadécimal</td><td>4</td></tr>
+      <tr><td>☐</td><td>Énumérer les 7 couches OSI, leur PDU et leur rôle</td><td>5</td></tr>
+      <tr><td>☐</td><td>Expliquer l'encapsulation et la différence OSI / TCP-IP</td><td>5</td></tr>
+      <tr><td>☐</td><td>Décrire les champs d'une trame Ethernet et l'algorithme du switch</td><td>6</td></tr>
+      <tr><td>☐</td><td>Distinguer domaine de collision et domaine de diffusion</td><td>6</td></tr>
+      <tr><td>☐</td><td>Calculer un sous-réseau, un masque, un CIDR et un découpage VLSM</td><td>7</td></tr>
+      <tr><td>☐</td><td>Expliquer ARP, DNS, DHCP, ICMP et connaître les ports principaux</td><td>8</td></tr>
+      <tr><td>☐</td><td>Décrire les architectures SOHO, 2-tiers et 3-tiers et les 5 étapes de conception</td><td>9</td></tr>
+      <tr><td>☐</td><td>Expliquer un VLAN, le tag 802.1Q, le trunk et le routage inter-VLAN</td><td>10</td></tr>
+      <tr><td>☐</td><td>Suivre un paquet dans un routeur (FCS, MAC, TTL, IP, table)</td><td>11</td></tr>
+      <tr><td>☐</td><td>Écrire une route statique et une route par défaut</td><td>11</td></tr>
+      <tr><td>☐</td><td>Comparer RIP et OSPF et expliquer les anti-boucles de RIPv2</td><td>12</td></tr>
+    </tbody>
+  </table>
+  <div class="box ok"><span class="label">Méthode de révision recommandée</span>
+    1) Lire la page « L'essentiel en une page ». 2) Pour chaque chapitre, lire les tableaux avant le texte. 3) Refaire les exemples de calcul (CIDR, conversions) sur une feuille. 4) Utiliser la check-list la veille de l'examen. 5) S'entraîner sur Packet Tracer pour les commandes switch/routeur.
+  </div>
+  <p style="margin-top:8mm;text-align:center;font-size:8pt;color:#8a97a3;">Guide de révision condensé M103 — élaboré à partir du support officiel (265 diapositives) · schémas extraits du support d'origine.</p>
+</section>
+
+</body>
+</html>
