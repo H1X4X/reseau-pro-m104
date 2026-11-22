@@ -14,11 +14,11 @@ Site statique francophone pour le cours **M103 — Concevoir un réseau informat
 
 ## Site en ligne
 
-Adresse publique actuelle (tunnel Cloudflare, **temporaire**) :
+**Adresse permanente (GitHub Pages) : https://h1x4x.github.io/reseau-pro-m103/**
 
-**https://procedures-enormous-judges-attempts.trycloudflare.com**
+Le dépôt [H1X4X/reseau-pro-m103](https://github.com/H1X4X/reseau-pro-m103) est public et GitHub Pages publie automatiquement la branche `main`. Toute modification poussée sur `main` met le site en ligne en quelques secondes.
 
-Le site reste en ligne tant que le serveur local (`node tools/serve.mjs 3000`) et le tunnel (`cloudflared tunnel --url http://localhost:3000`) tournent. L'adresse change à chaque redémarrage du tunnel. Pour une adresse permanente, déposez simplement le dossier du projet sur [Netlify Drop](https://app.netlify.com/drop) (glisser-déposer, aucune installation) ou connectez-le à GitHub Pages.
+Une adresse temporaire (tunnel Cloudflare) reste disponible pendant la session de développement : https://procedures-enormous-judges-attempts.trycloudflare.com
 
 ## Lancer le site
 
