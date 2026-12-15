@@ -14,9 +14,9 @@ Site statique francophone pour le cours **M104 — Concevoir un réseau informat
 
 ## Site en ligne
 
-**Adresse permanente (GitHub Pages) : https://h1x4x.github.io/reseau-pro-m103/**
+**Adresse permanente (GitHub Pages) : https://h1x4x.github.io/reseau-pro-m104/**
 
-Le dépôt [H1X4X/reseau-pro-m103](https://github.com/H1X4X/reseau-pro-m103) est public et GitHub Pages publie automatiquement la branche `main`. Toute modification poussée sur `main` met le site en ligne en quelques secondes.
+Le dépôt [H1X4X/reseau-pro-m104](https://github.com/H1X4X/reseau-pro-m104) est public et GitHub Pages publie automatiquement la branche `main`. Toute modification poussée sur `main` met le site en ligne en quelques secondes.
 
 Une adresse temporaire (tunnel Cloudflare) reste disponible pendant la session de développement : https://procedures-enormous-judges-attempts.trycloudflare.com
 
