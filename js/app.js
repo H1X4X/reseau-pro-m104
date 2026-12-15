@@ -128,7 +128,7 @@
   function imageModal(src) {
     openModal(`<div class="modal-inner" style="background:transparent;box-shadow:none">
       <button class="icon-btn" style="margin:0 0 8px auto;background:#fff" data-action="close-modal" aria-label="Fermer">${icon('close')}</button>
-      <img src="${esc(src)}" alt="Schéma du cours" style="border-radius:12px;max-height:82vh;object-fit:contain">
+      <img src="${esc(src)}" alt="Schéma du cours" decoding="async" style="border-radius:12px;max-height:82vh;object-fit:contain">
     </div>`);
   }
 
@@ -147,9 +147,22 @@
           </a>`).join('')}
         </div>
       </div>`).join('');
-    $('#globalPct').textContent = globalProgress() + ' %';
-    $('#globalBar').style.width = globalProgress() + '%';
+    const pct = globalProgress();
+    $('#globalPct').textContent = pct + ' %';
+    $('#globalBar').style.width = pct + '%';
     $('#sidebarTitle').textContent = activeChapterId ? chapterById[activeChapterId]?.title || 'Sommaire' : 'Sommaire du cours';
+  }
+
+  /* Mise à jour légère : pas de reconstruction du sommaire entier */
+  function refreshProgress(activeChapterId) {
+    const pct = globalProgress();
+    $('#globalPct').textContent = pct + ' %';
+    $('#globalBar').style.width = pct + '%';
+    if (!activeChapterId) return;
+    const link = $(`#sidebarNav a[href="#/cours/${activeChapterId}"]`);
+    const dot = link?.querySelector('.dot');
+    const chapter = chapterById[activeChapterId];
+    if (dot && chapter) dot.className = `dot ${chapterDone(chapter) ? 'done' : ''}`;
   }
 
   /* ---------------- Vues ---------------- */
@@ -160,10 +173,11 @@
         <div class="hero-content">
           <span class="eyebrow">${esc(C.meta.subtitle)}</span>
           <h1>Maîtrisez la conception<br>de <span>réseaux informatiques</span></h1>
-          <p>Le cours complet M103 en un seul endroit : ${C.stats.chapters} chapitres, ${totalSlides} diapositives annotées, ${C.stats.videos} vidéos et ${C.stats.questions} questions d'exercices.</p>
+          <p>Le cours complet M104 en un seul endroit : ${C.stats.chapters} chapitres, ${totalSlides} diapositives annotées, ${C.stats.videos} vidéos et ${C.stats.questions} questions d'exercices.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#/cours/${next.id}">${icon('book')} Commencer le cours</a>
             <a class="btn btn-outline" href="#/exercices">${icon('quiz')} Faire les exercices</a>
+            <a class="btn btn-outline" href="Guide-de-revision-M104.pdf" download>${icon('file')} Guide PDF</a>
           </div>
         </div>
       </section>
@@ -228,14 +242,16 @@
 
   function slideCard(s) {
     const read = inSet('slides', s.num);
+    const longText = s.text.join(' ').length > 460;
     const textLines = s.text.filter((t) => !/^(PARTIE\s*\d*|Questions|Réponses|QCM)$/i.test(t.trim()) && t.trim().length > 1);
     return `<article class="slide-card ${read ? 'read' : ''}" data-slide="${s.num}" id="slide-${s.num}">
       <div class="slide-top">
         <span class="slide-num">${s.num}</span>
         <h3>${esc(s.title)}</h3>
       </div>
-      <div class="slide-text">${textLines.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
-      ${s.images.length ? `<div class="slide-images">${s.images.map((img) => `<img src="assets/img/${encodeURIComponent(img)}" alt="Schéma — ${esc(s.title)}" loading="lazy" data-action="image" data-src="assets/img/${encodeURIComponent(img)}">`).join('')}</div>` : ''}
+      <div class="slide-text ${longText ? 'clamp' : ''}">${textLines.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
+      ${longText ? `<button class="btn btn-ghost btn-sm slide-more" data-action="expand-slide">Lire la suite ${icon('chevron')}</button>` : ''}
+      ${s.images.length ? `<div class="slide-images">${s.images.map((img) => `<img src="assets/img/${encodeURIComponent(img)}" alt="Schéma — ${esc(s.title)}" loading="lazy" decoding="async" data-action="image" data-src="assets/img/${encodeURIComponent(img)}">`).join('')}</div>` : ''}
       <div class="slide-actions">
         <button class="btn ${read ? 'btn-outline' : 'btn-primary'} btn-sm" data-action="toggle-slide" data-num="${s.num}">
           ${icon('check')} ${read ? 'Démarquer comme lu' : 'Marquer comme lu'}</button>
@@ -251,6 +267,9 @@
     const readCount = slides.filter((s) => inSet('slides', s.num)).length;
     const quiz = c.quizId ? quizById[c.quizId] : null;
     const score = state.scores[c.quizId];
+    const chapterIndex = chapters.findIndex((x) => x.id === c.id);
+    const prevChapter = chapterIndex > 0 ? chapters[chapterIndex - 1] : null;
+    const nextChapter = chapterIndex >= 0 && chapterIndex < chapters.length - 1 ? chapters[chapterIndex + 1] : null;
 
     return `<div class="container">
       <div class="breadcrumb">
@@ -307,6 +326,11 @@
           <a class="btn btn-primary" href="#/exercices/${quiz.id}">${icon('arrow')} Lancer le QCM</a>
         </div>
       </section>` : ''}
+
+      <nav class="chapter-nav" aria-label="Chapitre précédent et suivant">
+        ${prevChapter ? `<a class="btn btn-outline" href="#/cours/${prevChapter.id}"><span class="nav-dir">Chapitre précédent</span>${esc(prevChapter.title)}</a>` : '<span></span>'}
+        ${nextChapter ? `<a class="btn btn-primary" href="#/cours/${nextChapter.id}"><span class="nav-dir">Chapitre suivant</span>${esc(nextChapter.title)} ${icon('arrow')}</a>` : ''}
+      </nav>
     </div>`;
   }
 
@@ -316,7 +340,7 @@
     const watched = inSet('videos', id);
     return `<article class="card video-card ${large ? '' : ''}" data-action="play-video" data-id="${esc(id)}" tabindex="0" role="button" aria-label="Lire ${esc(v.fullTitle)}">
       <div class="thumb">
-        <img src="https://img.youtube.com/vi/${encodeURIComponent(id)}/mqdefault.jpg" alt="" loading="lazy">
+        <img src="https://img.youtube.com/vi/${encodeURIComponent(id)}/mqdefault.jpg" alt="" loading="lazy" decoding="async" width="320" height="180">
         <span class="ep-tag">EP${String(v.ep).padStart(2, '0')}</span>
         ${watched ? '<span class="watched-tag">VUE</span>' : ''}
         <div class="thumb-play"><span>${icon('play')}</span></div>
@@ -447,9 +471,24 @@
       <div class="filter-bar" id="videoFilters">
         <button class="filter-chip active" data-action="filter-video" data-part="all">Toutes (${C.videos.length})</button>
         ${C.parts.map((p) => `<button class="filter-chip" data-action="filter-video" data-part="${p.id}">Partie ${p.number}</button>`).join('')}
+        <span class="filter-sep" aria-hidden="true"></span>
+        <button class="filter-chip" data-action="filter-watch" data-watch="todo">À voir</button>
+        <button class="filter-chip" data-action="filter-watch" data-watch="done">Vues</button>
       </div>
       <div id="videoGrid" class="video-grid">${C.videos.map((v) => videoCard(v.id, true)).join('')}</div>
     </div>`;
+  }
+
+  let videoPartFilter = 'all';
+  let videoWatchFilter = 'all';
+  function applyVideoFilters() {
+    $$('#videoGrid .video-card').forEach((card) => {
+      const id = card.dataset.id;
+      const partOk = videoPartFilter === 'all' || videoLocation[id]?.part.id === videoPartFilter;
+      const watched = inSet('videos', id);
+      const watchOk = videoWatchFilter === 'all' || (videoWatchFilter === 'done' ? watched : !watched);
+      card.style.display = partOk && watchOk ? '' : 'none';
+    });
   }
 
   let searchQuery = '';
@@ -508,6 +547,13 @@
     } else if (parts[0] === 'videos') {
       app.innerHTML = viewVideos();
     } else if (parts[0] === 'recherche') {
+      let q = parts.slice(1).join('/');
+      try { q = decodeURIComponent(q); } catch { /* requête non encodée */ }
+      if (q && q !== searchQuery) {
+        searchQuery = q;
+        const input = $('#globalSearch');
+        if (input) input.value = q;
+      }
       app.innerHTML = viewSearch();
     } else {
       app.innerHTML = notFound();
@@ -570,7 +616,7 @@
       card?.classList.toggle('read', read);
       el.className = `btn ${read ? 'btn-outline' : 'btn-primary'} btn-sm`;
       el.innerHTML = `${icon('check')} ${read ? 'Démarquer comme lu' : 'Marquer comme lu'}`;
-      renderSidebar($('#sidebar .side-chapter.active')?.getAttribute('href')?.split('/').pop());
+      refreshProgress($('#sidebarNav .side-chapter.active')?.getAttribute('href')?.split('/').pop());
       toast(read ? 'Diapositive marquée comme lue' : 'Diapositive démarquée');
     } else if (a === 'toggle-section') {
       el.closest('.section-block')?.classList.toggle('open');
@@ -611,12 +657,19 @@
     } else if (a === 'goto') {
       location.hash = el.dataset.href;
     } else if (a === 'filter-video') {
-      const part = el.dataset.part;
-      $$('#videoFilters .filter-chip').forEach((c) => c.classList.toggle('active', c === el));
-      $$('#videoGrid .video-card').forEach((card) => {
-        const id = card.dataset.id;
-        card.style.display = part === 'all' || videoLocation[id]?.part.id === part ? '' : 'none';
-      });
+      videoPartFilter = el.dataset.part;
+      $$('#videoFilters [data-action="filter-video"]').forEach((c) => c.classList.toggle('active', c === el));
+      applyVideoFilters();
+    } else if (a === 'filter-watch') {
+      videoWatchFilter = videoWatchFilter === el.dataset.watch ? 'all' : el.dataset.watch;
+      $$('#videoFilters [data-action="filter-watch"]').forEach((c) => c.classList.toggle('active', c.dataset.watch === videoWatchFilter));
+      applyVideoFilters();
+    } else if (a === 'expand-slide') {
+      const text = el.closest('.slide-card')?.querySelector('.slide-text');
+      if (text) {
+        const clamped = text.classList.toggle('clamp');
+        el.innerHTML = clamped ? `Lire la suite ${icon('chevron')}` : `Réduire ${icon('chevron')}`;
+      }
     } else if (a === 'close-modal') {
       closeModal();
     }
@@ -639,13 +692,37 @@
     searchQuery = e.target.value;
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
-      if (location.hash !== '#/recherche') location.hash = '#/recherche';
+      const q = searchQuery.trim();
+      const hash = '#/recherche' + (q ? '/' + encodeURIComponent(q) : '');
+      if (location.hash !== hash) location.hash = hash;
       else app.innerHTML = viewSearch();
     }, 180);
+  });
+  $('#globalSearch').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const first = $('#app .search-item');
+    if (first) { e.preventDefault(); first.click(); }
   });
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); $('#globalSearch').focus(); }
   });
 
+  /* ---------- Barre de progression de lecture ---------- */
+  const scrollBar = $('#scrollBar');
+  let scrollTick = false;
+  function updateScrollBar() {
+    scrollTick = false;
+    if (!scrollBar) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    scrollBar.style.width = (max > 60 ? Math.min(100, (window.scrollY / max) * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', () => {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(updateScrollBar);
+  }, { passive: true });
+  window.addEventListener('resize', updateScrollBar, { passive: true });
+
   route();
+  updateScrollBar();
 })();

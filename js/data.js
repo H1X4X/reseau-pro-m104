@@ -2,11 +2,11 @@
 window.COURSE = {
   "meta": {
     "title": "Réseau Pro",
-    "course": "M103 — Concevoir un réseau informatique",
+    "course": "M104 — Concevoir un réseau informatique",
     "subtitle": "Résumé théorique · Filière Infrastructure Digitale",
     "hours": 120,
     "playlistUrl": "https://www.youtube.com/playlist?list=PLaGwJ6zqHsQdIDtgOi1xl53rLg3obsVcf",
-    "source": "Resume-Theorique-M103.pptx"
+    "source": "Resume-Theorique-M104.pptx"
   },
   "stats": {
     "parts": 4,

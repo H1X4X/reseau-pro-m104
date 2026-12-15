@@ -1,7 +1,7 @@
 /**
  * Génère `js/data.js` à partir du support de cours PowerPoint et de la playlist YouTube.
  *
- * Usage : node tools/build-data.mjs [chemin/vers/Resume-Theorique-M103.pptx]
+ * Usage : node tools/build-data.mjs [chemin/vers/Resume-Theorique-M104.pptx]
  *
  * Le fichier généré contient : les 4 parties, 12 chapitres, les 265 diapositives
  * (texte + images), les 10 QCM (60 questions) et les 87 vidéos de la playlist.
@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PPTX = process.argv[2] || 'C:\\doc\\Resume-Theorique-M103.pptx';
+const PPTX = process.argv[2] || 'C:\\doc\\Resume-Theorique-M104.pptx';
 const EXTRACT = path.join(ROOT, 'tools', '.extract');
 const SLIDES_DIR = path.join(EXTRACT, 'ppt', 'slides');
 const MEDIA_DIR = path.join(EXTRACT, 'ppt', 'media');
@@ -272,11 +272,11 @@ for (const img of usedImages) {
 const data = {
   meta: {
     title: 'Réseau Pro',
-    course: 'M103 — Concevoir un réseau informatique',
+    course: 'M104 — Concevoir un réseau informatique',
     subtitle: 'Résumé théorique · Filière Infrastructure Digitale',
     hours: 120,
     playlistUrl: 'https://www.youtube.com/playlist?list=PLaGwJ6zqHsQdIDtgOi1xl53rLg3obsVcf',
-    source: 'Resume-Theorique-M103.pptx',
+    source: 'Resume-Theorique-M104.pptx',
   },
   stats: {
     parts: PARTS.length,

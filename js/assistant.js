@@ -1,5 +1,5 @@
 /* ============================================================
-   Assistant M103 — tuteur intégré au cours
+   Assistant M104 — tuteur intégré au cours
    - Mode local : recherche dans les 186 diapositives, 65 QCM et 87 vidéos
    - Mode IA : réponses générées avec une clé Gemini fournie par l'utilisateur
      (la clé reste dans le navigateur, elle n'est envoyée qu'à Google)
@@ -198,7 +198,7 @@
   async function geminiAnswer(query, hits) {
     const context = hits.slice(0, 5).map((d, i) =>
       `[${i + 1}] ${d.title} (${d.type}) : ${d.text.slice(0, 700)}`).join('\n\n');
-    const prompt = `Tu es le tuteur du cours M103 « Concevoir un réseau informatique ». Réponds en français, en 80 à 150 mots maximum, de façon claire et pédagogique. Utilise UNIQUEMENT les informations du contexte ci-dessous. Si le contexte ne suffit pas, dis-le simplement.\n\nCONTEXTE DU COURS :\n${context}\n\nQUESTION DE L'ÉTUDIANT : ${query}`;
+    const prompt = `Tu es le tuteur du cours M104 « Concevoir un réseau informatique ». Réponds en français, en 80 à 150 mots maximum, de façon claire et pédagogique. Utilise UNIQUEMENT les informations du contexte ci-dessous. Si le contexte ne suffit pas, dis-le simplement.\n\nCONTEXTE DU COURS :\n${context}\n\nQUESTION DE L'ÉTUDIANT : ${query}`;
     const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
     let lastError;
     for (const model of models) {
@@ -234,19 +234,19 @@
   launcher.tabIndex = 0;
   launcher.setAttribute('role', 'button');
   launcher.setAttribute('aria-label', 'Ouvrir l’assistant du cours');
-  launcher.title = 'Assistant M103 (Alt + A)';
+  launcher.title = 'Assistant M104 (Alt + A)';
   launcher.innerHTML = `${icon('spark')}<span class="ai-dot"></span>`;
   document.body.appendChild(launcher);
 
   const panel = document.createElement('section');
   panel.id = 'aiPanel';
   panel.className = 'ai-panel';
-  panel.setAttribute('aria-label', 'Assistant M103');
+  panel.setAttribute('aria-label', 'Assistant M104');
   panel.hidden = true;
   panel.innerHTML = `
     <header class="ai-head">
       <div class="ai-avatar">${icon('spark')}</div>
-      <div class="ai-head-text"><strong>Assistant M103</strong><small id="aiStatus">Basé sur le support du cours</small></div>
+      <div class="ai-head-text"><strong>Assistant M104</strong><small id="aiStatus">Basé sur le support du cours</small></div>
       <button class="ai-icon-btn" id="aiSettingsBtn" title="Réglages IA" aria-label="Réglages IA">${icon('gear')}</button>
       <button class="ai-icon-btn" id="aiClearBtn" title="Effacer la conversation" aria-label="Effacer la conversation">${icon('trash')}</button>
       <button class="ai-icon-btn" id="aiCloseBtn" title="Fermer" aria-label="Fermer l’assistant">${icon('close')}</button>
@@ -298,7 +298,7 @@
   }
   function welcome() {
     messages.innerHTML = '';
-    addMessage('assistant', `<p>Bonjour ! Je suis l’assistant du cours <strong>M103</strong>. Posez-moi une question sur une notion, un chapitre, un QCM ou une vidéo — je vous oriente dans le cours.</p><p class="ai-hint">${C.stats.chapters} chapitres · ${Object.values(C.parts).reduce((n, p) => n + p.chapters.reduce((m, c) => m + c.sections.reduce((k, s) => k + s.slides.length, 0), 0), 0)} diapositives · ${C.videos.length} vidéos indexées.</p>`);
+    addMessage('assistant', `<p>Bonjour ! Je suis l’assistant du cours <strong>M104</strong>. Posez-moi une question sur une notion, un chapitre, un QCM ou une vidéo — je vous oriente dans le cours.</p><p class="ai-hint">${C.stats.chapters} chapitres · ${Object.values(C.parts).reduce((n, p) => n + p.chapters.reduce((m, c) => m + c.sections.reduce((k, s) => k + s.slides.length, 0), 0), 0)} diapositives · ${C.videos.length} vidéos indexées.</p>`);
   }
   welcome();
 

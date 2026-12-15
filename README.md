@@ -1,6 +1,6 @@
-# Réseau Pro — Cours & Exercices M103
+# Réseau Pro — Cours & Exercices M104
 
-Site statique francophone pour le cours **M103 — Concevoir un réseau informatique** (filière Infrastructure Digitale).
+Site statique francophone pour le cours **M104 — Concevoir un réseau informatique** (filière Infrastructure Digitale).
 
 ## Contenu
 
@@ -10,7 +10,7 @@ Site statique francophone pour le cours **M103 — Concevoir un réseau informat
 - **102 schémas** extraits du support et affichables en grand.
 - Suivi de progression local (diapositives lues, vidéos vues, scores) via `localStorage`.
 - Recherche globale, thème clair/sombre, interface responsive.
-- **Assistant M103** (bouton en bas à droite, ou `Alt + A`) : répond à partir du cours et renvoie vers la diapositive, le QCM ou la vidéo concerné. Optionnellement, une clé Gemini personnelle permet des réponses générées (la clé reste dans le navigateur).
+- **Assistant M104** (bouton en bas à droite, ou `Alt + A`) : répond à partir du cours et renvoie vers la diapositive, le QCM ou la vidéo concerné. Optionnellement, une clé Gemini personnelle permet des réponses générées (la clé reste dans le navigateur).
 
 ## Site en ligne
 
@@ -48,7 +48,7 @@ tools/
 ## Régénérer les données
 
 ```bash
-node tools/build-data.mjs "C:\doc\Resume-Theorique-M103.pptx"
+node tools/build-data.mjs "C:\doc\Resume-Theorique-M104.pptx"
 ```
 
 Le script relit le PowerPoint, reconstruit les chapitres/sections, les QCM (détection du gras orange `FF7800`), copie les images et met à jour `js/data.js`. La playlist est mise à jour via :

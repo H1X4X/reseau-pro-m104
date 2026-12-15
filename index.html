@@ -3,12 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Réseau Pro — Cours et exercices interactifs M103 : concevoir un réseau informatique. 13 chapitres, 87 vidéos et 65 questions de QCM corrigées.">
-  <title>Réseau Pro — Cours & Exercices M103</title>
+  <meta name="description" content="Réseau Pro — Cours et exercices interactifs M104 : concevoir un réseau informatique. 13 chapitres, 87 vidéos et 65 questions de QCM corrigées.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Réseau Pro — Cours & Exercices M104</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M20 40a10 10 0 0 1 0-20h4m20 4a10 10 0 0 1 0 20h-4M26 32h12' stroke='white' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+  <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin>
+  <link rel="dns-prefetch" href="https://img.youtube.com">
+  <script>
+    /* Applique le thème avant le premier rendu (évite le flash blanc) */
+    try {
+      var saved = JSON.parse(localStorage.getItem('reseaupro-state-v1') || 'null');
+      document.documentElement.dataset.theme = saved && saved.theme === 'dark' ? 'dark' : 'light';
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#app">Aller au contenu</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#/" aria-label="Accueil Réseau Pro">
@@ -63,17 +76,21 @@
 
   <footer class="site-footer">
     <div>
-      <strong>Réseau Pro</strong> · M103 — Concevoir un réseau informatique<br>
-      Contenu issu du support <em>Resume-Theorique-M103.pptx</em> et de la playlist YouTube du cours.
+      <strong>Réseau Pro</strong> · M104 — Concevoir un réseau informatique<br>
+      Contenu issu du support <em>Resume-Theorique-M104.pptx</em> et de la playlist YouTube du cours.
     </div>
-    <a href="https://www.youtube.com/playlist?list=PLaGwJ6zqHsQdIDtgOi1xl53rLg3obsVcf" target="_blank" rel="noopener">Playlist YouTube ↗</a>
+    <span class="footer-links">
+      <a href="pdf/guide.html">Guide de révision</a>
+      <a href="Guide-de-revision-M104.pdf" download>Guide PDF</a>
+      <a href="https://www.youtube.com/playlist?list=PLaGwJ6zqHsQdIDtgOi1xl53rLg3obsVcf" target="_blank" rel="noopener">Playlist YouTube ↗</a>
+    </span>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="modal" class="modal" hidden></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/assistant.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/assistant.js" defer></script>
 </body>
 </html>
