@@ -4,6 +4,9 @@ tools/.extract/
 # Clés d'activation Pack Examen (ne jamais publier)
 tools/licences.local.txt
 
+# Prospection commerciale locale (ne jamais publier)
+/prospection/
+
 # Fichiers système
 .DS_Store
 Thumbs.db

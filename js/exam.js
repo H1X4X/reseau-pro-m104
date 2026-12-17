@@ -230,6 +230,9 @@
   const isMulti = (q) => q.answer.length > 1 || /deux réponses|plusieurs réponses/i.test(q.question);
   const appRoot = () => $('#app');
 
+  const SHARE_URL = 'https://h1x4x.github.io/reseau-pro-m104/efm-reseau-informatique.html';
+  const shareHref = (text) => `https://wa.me/?text=${encodeURIComponent(text)}`;
+
   const slideLinkFor = (q) => {
     if (!q.slide) return '';
     const ch = slideChapter[q.slide] || q.chapterId;
@@ -386,6 +389,11 @@
 
       ${historyHTML()}
 
+      <div class="card ex-share">
+        <span>Tu connais des étudiants qui passent l’EFM réseau ? Partage-leur l’examen blanc gratuit :</span>
+        <a class="btn btn-outline btn-sm" href="${shareHref('🎓 Examen blanc gratuit + corrigé pour l’EFM Réseau informatique (M103/M104) : ' + SHARE_URL)}" target="_blank" rel="noopener">Partager sur WhatsApp</a>
+      </div>
+
       <div class="card ex-tips">
         <strong>${icon('spark')} Comment bien utiliser les examens blancs</strong>
         <ul>
@@ -500,6 +508,7 @@
           <button class="btn btn-primary" data-ex="exam-restart" data-id="${exam.id}">${icon('refresh')} Refaire cet examen</button>
           <button class="btn btn-outline" data-ex="exam-back">${icon('left')} Tous les examens</button>
           ${!premiumActive ? `<a class="btn btn-outline" href="#/premium">${icon('spark')} Voir le Pack Examen</a>` : `<a class="btn btn-outline" href="#/fiches">${icon('cards')} Mes flashcards</a>`}
+          <a class="btn btn-outline" href="${shareHref(`J’ai eu ${score}/${total} à l’examen blanc de Réseau informatique 💻 Teste-toi gratuitement : ` + SHARE_URL)}" target="_blank" rel="noopener">Partager sur WhatsApp</a>
         </div>
         <div class="answer-review">
           <h3 style="margin-bottom:8px">Corrigé détaillé</h3>
