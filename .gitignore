@@ -7,6 +7,9 @@ tools/licences.local.txt
 # Prospection commerciale locale (ne jamais publier)
 /prospection/
 
+# Produits numériques Etsy (ne jamais publier)
+/etsy-zellige/
+
 # Fichiers système
 .DS_Store
 Thumbs.db
