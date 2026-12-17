@@ -27,7 +27,7 @@
 
   /* ---------------- État / persistance ---------------- */
   const KEY = 'reseaupro-state-v1';
-  const defaultState = () => ({ slides: [], videos: [], scores: {}, theme: 'light', lastChapter: null });
+  const defaultState = () => ({ slides: [], videos: [], scores: {}, mistakes: {}, theme: 'light', lastChapter: null });
   let state = defaultState();
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -57,6 +57,14 @@
   for (const c of chapters) for (const id of c.videoIds) videoLocation[id] = c;
 
   const chapterSlides = (c) => c.sections.flatMap((s) => s.slides);
+  const slideChapter = {};
+  for (const c of chapters) for (const s of chapterSlides(c)) slideChapter[s.num] = c.id;
+  const mistakeList = (quizId) => (Array.isArray(state.mistakes?.[quizId]) ? state.mistakes[quizId] : []);
+  const slideLink = (num) => {
+    const s = slideById[num];
+    if (!s) return '';
+    return `<a class="btn btn-ghost btn-sm review-link" href="#/cours/${esc(slideChapter[num] || '')}" data-focus-slide="${num}">${icon('file')} Diapositive ${num} · ${esc(s.title)}</a>`;
+  };
   const chapterDone = (c) => {
     const slides = chapterSlides(c);
     return slides.length > 0 && slides.every((s) => inSet('slides', s.num));
@@ -190,6 +198,18 @@
           ['quiz', C.stats.questions, 'Questions QCM'],
           ['clock', C.meta.hours, 'Heures de cours'],
         ].map(([ic, n, l]) => `<div class="card stat-card">${icon(ic, 'icon')}<div class="num">${n}</div><div class="label">${l}</div></div>`).join('')}
+      </div>
+
+      <div class="card ex-home-promo">
+        <div class="ex-home-promo-copy">
+          <span class="eyebrow">Nouveau · Mode examen</span>
+          <h2>Entraînez-vous comme le jour de l’EFM</h2>
+          <p>Examen blanc chronométré, corrigé détaillé et lien direct vers la diapositive du cours. L’examen découverte est gratuit ; le Pack Examen débloque 3 sujets complets, ${window.PREMIUM ? window.PREMIUM.questions.length : 69} nouvelles questions expliquées et ${window.PREMIUM ? window.PREMIUM.flashcards.length : 36} flashcards.</p>
+        </div>
+        <div class="ex-home-promo-actions">
+          <a class="btn btn-primary" href="#/examen">${icon('clock')} Lancer un examen blanc</a>
+          <a class="btn btn-outline" href="#/premium">Découvrir le Pack Examen</a>
+        </div>
       </div>
 
       <div class="section-title"><h2>Reprendre là où vous en étiez</h2><div class="rule"></div></div>
@@ -368,6 +388,7 @@
           <div class="qmeta">
             <span class="badge">${icon('quiz')} ${q.questions.length} questions</span>
             ${s ? `<span class="score ${pct >= 60 ? 'ok' : 'ko'}">${pct >= 60 ? '✔' : '↺'} ${s.score}/${s.total} · ${pct} %</span>` : '<span class="badge amber">À faire</span>'}
+            ${mistakeList(q.id).length ? `<span class="badge red">${icon('spark')} ${mistakeList(q.id).length} à corriger</span>` : ''}
           </div>
         </a>`;
       }).join('')}</div>
@@ -376,22 +397,55 @@
 
   /* ---------- Moteur de QCM ---------- */
   let quizRuntime = null;
-  function quizView(id) {
+  function quizView(id, mode = 'full') {
     const q = quizById[id];
     if (!q) return notFound();
-    if (!quizRuntime || quizRuntime.id !== id) quizRuntime = { id, index: 0, picked: [], done: false, results: [] };
+    if (!quizRuntime || quizRuntime.id !== id) {
+      const all = q.questions.map((_, i) => i);
+      let order = all;
+      if (mode === 'fix') {
+        const idx = mistakeList(id).map((m) => m.q).filter((i) => Number.isInteger(i) && i >= 0 && i < q.questions.length);
+        order = [...new Set(idx)];
+      }
+      quizRuntime = { id, mode: mode === 'fix' ? 'fix' : 'full', order, index: 0, picked: [], done: false, results: [], picks: [] };
+    }
     return `<div class="container quiz-shell">
       <div class="breadcrumb"><a href="#/">Accueil</a><span class="sep">/</span><a href="#/exercices">Exercices</a><span class="sep">/</span><span>${esc(q.title)}</span></div>
+      <div id="fixBanner"></div>
       <div id="quizArea"></div>
+    </div>`;
+  }
+
+  function renderFixBanner() {
+    const el = $('#fixBanner');
+    if (!el || !quizRuntime) return;
+    const rt = quizRuntime;
+    const errs = mistakeList(rt.id).length;
+    if (rt.mode === 'fix' || !errs) { el.innerHTML = ''; return; }
+    el.innerHTML = `<div class="card fix-banner">
+      <div class="fix-text"><strong>${errs} erreur${errs > 1 ? 's' : ''} à corriger</strong><small>Refaites seulement les questions ratées, avec la diapositive du cours à revoir.</small></div>
+      <a class="btn btn-outline btn-sm" href="#/exercices/${esc(rt.id)}/erreurs">${icon('spark')} Corriger mes erreurs</a>
     </div>`;
   }
 
   function renderQuiz() {
     const area = $('#quizArea');
     if (!area || !quizRuntime) return;
-    const q = quizById[quizRuntime.id];
-    const current = q.questions[quizRuntime.index];
-    const i = quizRuntime.index;
+    renderFixBanner();
+    const rt = quizRuntime;
+    const q = quizById[rt.id];
+    if (!rt.order.length) {
+      area.innerHTML = `<div class="card result-card">
+        <span class="eyebrow">Correction des erreurs</span>
+        <p class="result-msg" style="margin-top:12px">Aucune erreur à corriger pour ce QCM. Bravo !</p>
+        <div class="result-actions">
+          <a class="btn btn-primary" href="#/exercices/${esc(q.id)}">${icon('quiz')} Refaire le QCM</a>
+          <a class="btn btn-outline" href="#/exercices">Tous les exercices</a>
+        </div></div>`;
+      return;
+    }
+    const current = q.questions[rt.order[rt.index]];
+    const i = rt.index;
     const multi = current.answer.length > 1 || /deux réponses|plusieurs réponses/i.test(current.question);
     const picked = quizRuntime.picked;
     const done = quizRuntime.done;
@@ -399,8 +453,8 @@
 
     area.innerHTML = `
       <div class="quiz-progress">
-        <div class="lbl"><span>${esc(q.title)}</span><span>Question ${i + 1} / ${q.questions.length}</span></div>
-        <div class="progress"><div class="progress-bar" style="width:${(i / q.questions.length) * 100}%"></div></div>
+        <div class="lbl"><span>${esc(q.title)}${rt.mode === 'fix' ? ' · Correction des erreurs' : ''}</span><span>${rt.mode === 'fix' ? 'Erreur' : 'Question'} ${i + 1} / ${rt.order.length}</span></div>
+        <div class="progress"><div class="progress-bar" style="width:${(i / rt.order.length) * 100}%"></div></div>
       </div>
       <div class="card quiz-card">
         <div class="question-label">Question ${i + 1} ${multi ? '· plusieurs réponses possibles' : ''}</div>
@@ -424,7 +478,7 @@
           ${done
             ? `<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
                  <span class="feedback ${isOk ? 'ok' : 'ko'}">${isOk ? '✔ Bonne réponse !' : '✘ ' + (current.answer.length > 1 ? 'Réponses : ' : 'Réponse : ') + current.answer.map((a) => String.fromCharCode(65 + a)).join(', ')}</span>
-                 <button class="btn btn-primary" data-action="next-question">${i + 1 === q.questions.length ? 'Voir le résultat' : 'Question suivante'} ${icon('arrow')}</button>
+                 <button class="btn btn-primary" data-action="next-question">${i + 1 === rt.order.length ? 'Voir le résultat' : 'Question suivante'} ${icon('arrow')}</button>
                </div>`
             : `<button class="btn btn-primary" data-action="validate" ${picked.length ? '' : 'disabled'}>Valider ${icon('check')}</button>`}
         </div>
@@ -432,32 +486,64 @@
   }
 
   function showResult() {
-    const q = quizById[quizRuntime.id];
-    const results = quizRuntime.results;
+    const rt = quizRuntime;
+    const q = quizById[rt.id];
+    const results = rt.results;
+    const total = rt.order.length;
     const score = results.filter(Boolean).length;
-    const total = q.questions.length;
-    const pct = Math.round((score / total) * 100);
-    const prev = state.scores[q.id];
-    if (!prev || score / total >= prev.score / prev.total) state.scores[q.id] = { score, total, date: Date.now() };
+    const pct = total ? Math.round((score / total) * 100) : 0;
+    const isFix = rt.mode === 'fix';
+
+    // Mémorise les réponses ratées pour le mode « Corriger mes erreurs »
+    const wrong = rt.order
+      .map((qi, pos) => ({ q: qi, picked: (rt.picks[pos] || []).slice() }))
+      .filter((_, pos) => !results[pos]);
+    if (!wrong.length) delete state.mistakes[q.id];
+    else state.mistakes[q.id] = wrong;
+
+    if (!isFix) {
+      const prev = state.scores[q.id];
+      if (!prev || score / total >= prev.score / prev.total) state.scores[q.id] = { score, total, date: Date.now() };
+    }
     save();
 
-    $('#quizArea').innerHTML = `<div class="card result-card">
-      <span class="eyebrow">QCM terminé</span>
-      <div class="result-score">${score}<small> / ${total}</small></div>
-      <p class="result-msg">${pct >= 90 ? 'Excellent ! Vous maîtrisez ce chapitre.' : pct >= 60 ? 'Bien joué ! Quelques notions à revoir.' : 'Continuez à réviser ce chapitre avant de retenter.'}</p>
-      <div class="result-actions">
-        <button class="btn btn-primary" data-action="retry-quiz">${icon('spark')} Recommencer</button>
+    const remaining = wrong.length;
+    const review = rt.order.map((qi, pos) => {
+      const item = q.questions[qi];
+      const ok = results[pos];
+      const pickedText = (rt.picks[pos] || []).map((a) => item.options[a]).join(' · ');
+      return `<div class="review-item">
+        <div class="r-q">${pos + 1}. ${esc(item.question)}</div>
+        ${!ok && pickedText ? `<div class="r-picked">Votre réponse : ${esc(pickedText)}</div>` : ''}
+        <div class="r-a ${ok ? 'ok' : 'ko'}">${ok ? '✔ Bonne réponse' : '✘ Réponse attendue : ' + item.answer.map((a) => esc(item.options[a])).join(' · ')}</div>
+        ${!ok ? slideLink(item.slide) : ''}
+      </div>`;
+    }).join('');
+
+    const actions = isFix
+      ? `${remaining ? `<button class="btn btn-primary" data-action="retry-quiz">${icon('spark')} Réessayer les erreurs restantes</button>` : ''}
+        <a class="btn ${remaining ? 'btn-outline' : 'btn-primary'}" href="#/exercices/${esc(q.id)}">${icon('quiz')} Refaire le QCM</a>
+        <a class="btn btn-ghost" href="#/cours/${esc(q.chapterId)}">Revoir le cours</a>`
+      : `${remaining ? `<a class="btn btn-primary" href="#/exercices/${esc(q.id)}/erreurs">${icon('spark')} Corriger mes erreurs (${remaining})</a>` : ''}
+        <button class="btn ${remaining ? 'btn-outline' : 'btn-primary'}" data-action="retry-quiz">${icon('spark')} Recommencer</button>
         <a class="btn btn-outline" href="#/exercices">Tous les exercices</a>
-        <a class="btn btn-ghost" href="#/cours/${q.chapterId}">Revoir le cours</a>
-      </div>
+        <a class="btn btn-ghost" href="#/cours/${esc(q.chapterId)}">Revoir le cours</a>`;
+
+    const msg = isFix
+      ? (remaining ? `Il reste ${remaining} erreur${remaining > 1 ? 's' : ''} à corriger.` : 'Toutes vos erreurs sont corrigées !')
+      : (pct >= 90 ? 'Excellent ! Vous maîtrisez ce chapitre.' : pct >= 60 ? 'Bien joué ! Quelques notions à revoir.' : 'Continuez à réviser ce chapitre avant de retenter.');
+
+    $('#quizArea').innerHTML = `<div class="card result-card">
+      <span class="eyebrow">${isFix ? 'Correction des erreurs' : 'QCM terminé'}</span>
+      <div class="result-score">${score}<small> / ${total}</small></div>
+      <p class="result-msg">${msg}</p>
+      <div class="result-actions">${actions}</div>
       <div class="answer-review">
-        <h3 style="margin-bottom:8px">Corrigé détaillé</h3>
-        ${q.questions.map((item, i) => `<div class="review-item">
-          <div class="r-q">${i + 1}. ${esc(item.question)}</div>
-          <div class="r-a ${results[i] ? 'ok' : 'ko'}">${results[i] ? '✔ Bonne réponse' : '✘ Réponse attendue : ' + item.answer.map((a) => esc(item.options[a])).join(' · ')}</div>
-        </div>`).join('')}
+        <h3 style="margin-bottom:8px">${isFix ? 'Détail de la correction' : 'Corrigé détaillé'}</h3>
+        ${review}
       </div>
     </div>`;
+    renderFixBanner();
     renderSidebar(q.chapterId);
   }
 
@@ -529,6 +615,7 @@
   function route() {
     const hash = location.hash || '#/';
     const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    if (window.ExamApp) window.ExamApp.unmount();
     closeModal();
     let active = null;
 
@@ -540,7 +627,7 @@
     } else if (parts[0] === 'exercices') {
       if (parts[1]) {
         quizRuntime = null;
-        app.innerHTML = quizView(parts[1]);
+        app.innerHTML = quizView(parts[1], parts[2] === 'erreurs' ? 'fix' : 'full');
         renderQuiz();
         active = quizById[parts[1]]?.chapterId || null;
       } else app.innerHTML = viewExercises();
@@ -555,6 +642,8 @@
         if (input) input.value = q;
       }
       app.innerHTML = viewSearch();
+    } else if (parts[0] === 'examen' || parts[0] === 'premium' || parts[0] === 'fiches') {
+      app.innerHTML = window.ExamApp ? window.ExamApp.render(parts) : notFound();
     } else {
       app.innerHTML = notFound();
     }
@@ -562,7 +651,8 @@
     renderSidebar(active);
     $$('#mainNav a').forEach((a) => {
       const key = !parts.length ? 'home' : parts[0];
-      a.classList.toggle('active', a.dataset.nav === (key === 'recherche' ? 'home' : key));
+      const navKey = key === 'recherche' ? 'home' : (key === 'premium' || key === 'fiches') ? 'examen' : key;
+      a.classList.toggle('active', a.dataset.nav === navKey);
     });
     $('#sidebar').classList.remove('open');
     $('#mainNav').classList.remove('open');
@@ -629,7 +719,8 @@
     } else if (a === 'pick') {
       const rt = quizRuntime;
       const q = quizById[rt.id];
-      const multi = q.questions[rt.index].answer.length > 1 || /deux réponses|plusieurs réponses/i.test(q.questions[rt.index].question);
+      const cur = q.questions[rt.order[rt.index]];
+      const multi = cur.answer.length > 1 || /deux réponses|plusieurs réponses/i.test(cur.question);
       const idx = Number(el.dataset.index);
       if (multi) {
         const i = rt.picked.indexOf(idx);
@@ -639,15 +730,16 @@
     } else if (a === 'validate') {
       const rt = quizRuntime;
       const q = quizById[rt.id];
-      const item = q.questions[rt.index];
+      const item = q.questions[rt.order[rt.index]];
       const ok = rt.picked.length === item.answer.length && item.answer.every((x) => rt.picked.includes(x));
       rt.results[rt.index] = ok;
+      rt.picks[rt.index] = rt.picked.slice();
       rt.done = true;
       renderQuiz();
     } else if (a === 'next-question') {
       const rt = quizRuntime;
       const q = quizById[rt.id];
-      if (rt.index + 1 >= q.questions.length) showResult();
+      if (rt.index + 1 >= rt.order.length) showResult();
       else { rt.index++; rt.picked = []; rt.done = false; renderQuiz(); }
     } else if (a === 'retry-quiz') {
       quizRuntime = null;

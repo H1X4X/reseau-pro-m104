@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Réseau Pro — Cours et exercices interactifs M104 : concevoir un réseau informatique. 13 chapitres, 87 vidéos et 65 questions de QCM corrigées.">
+  <meta name="description" content="Réseau Pro — Cours, QCM et examens blancs corrigés pour le module Réseau informatique (M104/M103, OFPPT Infrastructure Digitale). 13 chapitres, 87 vidéos, 134 questions et flashcards.">
   <meta name="theme-color" content="#ffffff">
-  <title>Réseau Pro — Cours & Exercices M104</title>
+  <title>Réseau Pro — Cours, QCM & Examen blanc Réseau Informatique (M104/M103)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M20 40a10 10 0 0 1 0-20h4m20 4a10 10 0 0 1 0 20h-4M26 32h12' stroke='white' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
@@ -36,6 +36,7 @@
         <a href="#/cours" data-nav="cours">Cours</a>
         <a href="#/exercices" data-nav="exercices">Exercices</a>
         <a href="#/videos" data-nav="videos">Vidéos</a>
+        <a href="#/examen" data-nav="examen">Examen</a>
       </nav>
 
       <div class="topbar-actions">
@@ -62,7 +63,7 @@
       <nav id="sidebarNav"></nav>
       <div class="sidebar-foot">
         <div class="side-quick">
-          <a href="#/">Accueil</a><a href="#/exercices">Exercices</a><a href="#/videos">Vidéos</a>
+          <a href="#/">Accueil</a><a href="#/exercices">Exercices</a><a href="#/videos">Vidéos</a><a href="#/examen">Examen</a>
         </div>
         <div class="progress-mini">
           <div class="progress-mini-label"><span>Progression globale</span><span id="globalPct">0 %</span></div>
@@ -80,6 +81,9 @@
       Contenu issu du support <em>Resume-Theorique-M104.pptx</em> et de la playlist YouTube du cours.
     </div>
     <span class="footer-links">
+      <a href="efm-reseau-informatique.html">EFM Réseau Informatique</a>
+      <a href="#/examen">Examen blanc</a>
+      <a href="#/premium">Pack Examen</a>
       <a href="pdf/guide.html">Guide de révision</a>
       <a href="Guide-de-revision-M104.pdf" download>Guide PDF</a>
       <a href="https://www.youtube.com/playlist?list=PLaGwJ6zqHsQdIDtgOi1xl53rLg3obsVcf" target="_blank" rel="noopener">Playlist YouTube ↗</a>
@@ -90,6 +94,10 @@
   <div id="modal" class="modal" hidden></div>
 
   <script src="js/data.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/premium-data.js" defer></script>
+  <script src="js/premium-keys.js" defer></script>
+  <script src="js/exam.js" defer></script>
   <script src="js/app.js" defer></script>
   <script src="js/assistant.js" defer></script>
 </body>

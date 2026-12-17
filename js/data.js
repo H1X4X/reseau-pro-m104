@@ -4519,7 +4519,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 9
         },
         {
           "question": "Quelle catégorie fait référence à un découpage fonctionnel ?",
@@ -4530,7 +4531,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 15
         },
         {
           "question": "Quelle topologie dépend d’un équipement central ?",
@@ -4542,7 +4544,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 23
         },
         {
           "question": "Le réseau en maille est :",
@@ -4553,7 +4556,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 24
         },
         {
           "question": "Le BYOD permet :",
@@ -4564,7 +4568,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 30
         },
         {
           "question": "Le cloud computing :",
@@ -4575,7 +4580,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 31
         }
       ]
     },
@@ -4594,7 +4600,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 51
         },
         {
           "question": "Un réseau local est associé à quelle catégorie ?",
@@ -4605,7 +4612,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 36
         },
         {
           "question": "Une adresse MAC est une adresse",
@@ -4616,7 +4624,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 43
         },
         {
           "question": "Le connecteur le plus courant en Ethernet est",
@@ -4627,7 +4636,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 39
         },
         {
           "question": "Quel équipement crée un canal virtuel pour chaque communication pour éviter les collisions ?",
@@ -4638,7 +4648,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 49
         },
         {
           "question": "Un point d’accès WIFI fonctionne",
@@ -4649,7 +4660,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 51
         }
       ]
     },
@@ -4668,7 +4680,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 66
         },
         {
           "question": "La fibre optique permet la transmission de :",
@@ -4679,7 +4692,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 69
         },
         {
           "question": "La transmission sans fil peut être effectuée via :",
@@ -4691,7 +4705,8 @@ window.COURSE = {
           ],
           "answer": [
             3
-          ]
+          ],
+          "slide": 76
         },
         {
           "question": "Sous quel format sont transmis les données physiquement ?",
@@ -4702,7 +4717,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 79
         },
         {
           "question": "Le système hexadécimal permet",
@@ -4713,7 +4729,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 81
         },
         {
           "question": "Les octets d’une adresse IPv4 sont séparés",
@@ -4724,7 +4741,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 129
         }
       ]
     },
@@ -4744,7 +4762,8 @@ window.COURSE = {
           ],
           "answer": [
             3
-          ]
+          ],
+          "slide": 95
         },
         {
           "question": "Laquelle des tâches suivantes n’est pas effectuée par la couche liaison de données?",
@@ -4755,7 +4774,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 94
         },
         {
           "question": "La couche réseau concerne les _______?",
@@ -4766,7 +4786,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 93
         },
         {
           "question": "Lequel des éléments suivants est un protocole de liaison de données?",
@@ -4778,7 +4799,8 @@ window.COURSE = {
           ],
           "answer": [
             3
-          ]
+          ],
+          "slide": 94
         },
         {
           "question": "Lequel des éléments suivants n’est pas une fonction de la couche réseau?",
@@ -4790,7 +4812,8 @@ window.COURSE = {
           ],
           "answer": [
             3
-          ]
+          ],
+          "slide": 93
         },
         {
           "question": "Quelle couche fournit les services à l’utilisateur?",
@@ -4801,7 +4824,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 103
         }
       ]
     },
@@ -4820,7 +4844,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 94
         },
         {
           "question": "Quel équipement réalise la commutation ?",
@@ -4831,7 +4856,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 116
         },
         {
           "question": "Quel équipement élimine les situations de collision ?",
@@ -4842,7 +4868,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 120
         },
         {
           "question": "Quelle adresse MAC est renvoyée par ARP si le destinataire est sur un sous-réseau différent de l’hôte ?",
@@ -4853,7 +4880,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 157
         },
         {
           "question": "Quel est le rôle de CSMA/CD ?",
@@ -4864,7 +4892,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 120
         },
         {
           "question": "Quel est le rôle de CSMA/CA ?",
@@ -4875,7 +4904,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 120
         }
       ]
     },
@@ -4894,7 +4924,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 130
         },
         {
           "question": "Quelle est la longueur de l’adresse IPv4 ?",
@@ -4906,7 +4937,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 129
         },
         {
           "question": "Identifiez parmi les adresse IP suivants ceux qui appartiennent à la classe A.",
@@ -4917,7 +4949,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 137
         },
         {
           "question": "IPv6 résout quel problème principal ?",
@@ -4928,7 +4961,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 130
         },
         {
           "question": "Un réseau de classe B correspond à quel CIDR ?",
@@ -4939,7 +4973,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 137
         },
         {
           "question": "Que permet VLSM ?",
@@ -4950,7 +4985,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 145
         }
       ]
     },
@@ -4969,7 +5005,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 153
         },
         {
           "question": "Lequel des périphériques suivants attribut les adresses IP aux hôtes ?",
@@ -4980,7 +5017,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 154
         },
         {
           "question": "ICMP est principalement utilisé pour _______?",
@@ -4991,7 +5029,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 159
         },
         {
           "question": "Choisissez le numéro de port du FTP.",
@@ -5003,7 +5042,8 @@ window.COURSE = {
           ],
           "answer": [
             3
-          ]
+          ],
+          "slide": 155
         },
         {
           "question": "Identifiez le protocole principalement utilisé pour charger des pages web?",
@@ -5015,7 +5055,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 152
         },
         {
           "question": "Quelle est la différence entre Telnet et SSH",
@@ -5026,7 +5067,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 161
         }
       ]
     },
@@ -5045,7 +5087,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 190
         },
         {
           "question": "Pourquoi est-il intéressant de sélectionner un seul constructeur ?",
@@ -5056,7 +5099,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 197
         },
         {
           "question": "Par quoi débute la phase de conception?",
@@ -5067,7 +5111,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 179
         },
         {
           "question": "Que fournit ITIL ?",
@@ -5078,7 +5123,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 195
         },
         {
           "question": "En cas de panne, qu’est-ce qui est le plus important ?",
@@ -5089,7 +5135,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 197
         },
         {
           "question": "Quelle optimisation doit être menée en dernier recours ?",
@@ -5100,7 +5147,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 190
         }
       ]
     },
@@ -5119,7 +5167,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 122
         },
         {
           "question": "Que permet un switch de niveau 3 ?",
@@ -5130,7 +5179,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 207
         },
         {
           "question": "Que permet le protocole 802.1Q ?",
@@ -5141,7 +5191,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 206
         },
         {
           "question": "Quelle commande configure une interface comme port d’agrégation ?",
@@ -5152,7 +5203,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 215
         },
         {
           "question": "Quel changement effectue le trunking 802.1Q sur un en-tête de trame Ethernet ?",
@@ -5163,7 +5215,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 208
         },
         {
           "question": "Quelle commande active le port ?",
@@ -5174,7 +5227,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 212
         }
       ]
     },
@@ -5193,7 +5247,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 224
         },
         {
           "question": "Comment sont transmis les paquets d’un routeur à l’autre ?",
@@ -5204,7 +5259,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 226
         },
         {
           "question": "Quel équipement permet de filtrer le trafic en fonction de règles sur les connexion entrantes et sortantes ?",
@@ -5215,7 +5271,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 236
         },
         {
           "question": "Quelles routes sont ajoutées automatiquement à la table de routage ?",
@@ -5226,7 +5283,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 240
         },
         {
           "question": "Quelle commande permet d’afficher la table de routage ?",
@@ -5237,7 +5295,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 244
         },
         {
           "question": "Que peut-on utiliser pour indiquer le chemin à suivre en routage statique avec la commande ip route ?",
@@ -5248,7 +5307,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 244
         }
       ]
     },
@@ -5268,7 +5328,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 255
         },
         {
           "question": "Quelles sont les fonctions des protocoles de routage dynamique ? (Choisissez deux réponses.)",
@@ -5282,7 +5343,8 @@ window.COURSE = {
           "answer": [
             0,
             3
-          ]
+          ],
+          "slide": 252
         },
         {
           "question": "Quel est l‘inconvénient de l'utilisation des protocoles de routage dynamique",
@@ -5293,7 +5355,8 @@ window.COURSE = {
           ],
           "answer": [
             2
-          ]
+          ],
+          "slide": 256
         },
         {
           "question": "Quels protocoles de routage ne supportent pas les masques de sous‐réseau de longueur variable (VLSM) ?",
@@ -5303,7 +5366,8 @@ window.COURSE = {
           ],
           "answer": [
             0
-          ]
+          ],
+          "slide": 258
         },
         {
           "question": "Quel protocole de routage se limite a la mise en œuvre de réseau de petite taille en raison de son inadéquation aux réseaux de grande taille?",
@@ -5314,7 +5378,8 @@ window.COURSE = {
           ],
           "answer": [
             1
-          ]
+          ],
+          "slide": 258
         }
       ]
     }

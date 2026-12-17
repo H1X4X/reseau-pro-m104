@@ -37,6 +37,59 @@ const clean = (s) => s
   .replace(/\s+/g, ' ')
   .trim();
 
+// ---------------------------------------------------------------------------
+// Diapositive de cours qui explique chaque question de QCM (recherche par mots-clés)
+// ---------------------------------------------------------------------------
+const STOP_WORDS = new Set(('a afin ainsi alors apres au aucun aucune aussi autre autres aux avant avec avoir bon bonne car ce cet cette ces chaque chez comme comment dans de des deux doit doivent donc dont du elle elles en encore est et etre eux fait faire font il ils je la le les leur leurs lui ma mais me meme mes moins mon ne ni non nos notre nous on ont ou par parce pas peu peut peuvent plus pour pourquoi quand que quel quelle quels quelles qui quoi sa sans se ses si son sont sous sur ta te tes toi ton tous tout toute toutes tres tu un une vos votre vous y reponse reponses vrai vraie vrais vraies').split(' '));
+const keywordsOf = (s) => [...new Set(
+  ((s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]+/g) || [])
+    .filter((w) => w.length >= 3 && !STOP_WORDS.has(w))
+    .map((w) => w.replace(/(aux|x)$/, '').replace(/(ees|ee|es|e|s)$/, '').replace(/(er|ez|ons|ent)$/, ''))
+    .filter((w) => w.length >= 2),
+)];
+
+function rankSlides(question, slides) {
+  const docs = slides.map((sl) => ({
+    sl,
+    title: new Set(keywordsOf(sl.title)),
+    body: new Set(keywordsOf((sl.text || []).join(' '))),
+  }));
+  const n = docs.length;
+  const df = {};
+  for (const doc of docs) for (const t of new Set([...doc.title, ...doc.body])) df[t] = (df[t] || 0) + 1;
+  const idf = (t) => Math.log((n + 1) / ((df[t] || 0) + 0.5)) + 1;
+  const weights = {};
+  for (const t of keywordsOf(question.question)) weights[t] = (weights[t] || 0) + 1;
+  for (const ai of question.answer) for (const t of keywordsOf(question.options[ai])) weights[t] = (weights[t] || 0) + 2;
+  return docs.map((doc) => {
+    let score = 0;
+    for (const [t, w] of Object.entries(weights)) {
+      if (doc.title.has(t)) score += w * idf(t) * 3;
+      else if (doc.body.has(t)) score += w * idf(t) * 1;
+    }
+    return { num: doc.sl.num, score };
+  }).sort((a, b) => b.score - a.score || a.num - b.num);
+}
+
+/** Ajoute le champ slide (numero de diapositive) a chaque question, en cherchant d abord dans le chapitre puis dans tout le cours. */
+function attachSupportSlides(quizzes, parts) {
+  const allSlides = parts.flatMap((p) => p.chapters.flatMap((c) => c.sections.flatMap((s) => s.slides)));
+  for (const quiz of quizzes) {
+    const chapter = parts.flatMap((p) => p.chapters).find((c) => c.id === quiz.chapterId);
+    const chapterSlides = chapter ? chapter.sections.flatMap((s) => s.slides) : [];
+    for (const question of quiz.questions) {
+      if (!chapterSlides.length) continue;
+      const inChapter = rankSlides(question, chapterSlides)[0];
+      let pick = inChapter.num;
+      if (inChapter.score < 18) {
+        const global = rankSlides(question, allSlides)[0];
+        if (global.score >= 20 && global.score >= inChapter.score * 2.2) pick = global.num;
+      }
+      question.slide = pick;
+    }
+  }
+}
+
 const shapes = (xml) => [...xml.matchAll(/<p:sp>([\s\S]*?)<\/p:sp>/g)].map((m) => m[1]);
 const paragraphs = (shape) => [...shape.matchAll(/<a:p(?:\s[^>]*)?>([\s\S]*?)<\/a:p>/g)].map((m) => m[1]);
 
@@ -262,6 +315,9 @@ for (const part of PARTS) {
     delete chapter.from; delete chapter.to; delete chapter.quizSlide; delete chapter.ep;
   }
 }
+
+// Diapositive explicative de chaque question de QCM
+attachSupportSlides(quizzes, PARTS);
 
 // Copie des images utilisées
 for (const img of usedImages) {

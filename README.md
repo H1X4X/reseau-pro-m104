@@ -7,6 +7,7 @@ Site statique francophone pour le cours **M104 — Concevoir un réseau informat
 - **4 parties**, **13 chapitres**, **186 diapositives** de cours (sur 265 slides du support ; pages de garde et QCM exclus du contenu des leçons).
 - **87 vidéos** de la [playlist YouTube](https://www.youtube.com/playlist?list=PLaGwJ6zqHsQdIDtgOi1xl53rLg3obsVcf), intégrées chapitre par chapitre.
 - **11 QCM / 65 questions** corrigées, extraites automatiquement des diapositives « Réponses » du PowerPoint (les bonnes réponses y sont en gras orange).
+- **Corriger mes erreurs** : après un QCM, les réponses ratées sont gardées ; un mode dédié les refait une par une avec un lien vers la diapositive du cours qui les explique.
 - **102 schémas** extraits du support et affichables en grand.
 - Suivi de progression local (diapositives lues, vidéos vues, scores) via `localStorage`.
 - Recherche globale, thème clair/sombre, interface responsive.
@@ -56,6 +57,51 @@ Le script relit le PowerPoint, reconstruit les chapitres/sections, les QCM (dét
 ```bash
 yt-dlp --flat-playlist --dump-single-json "https://www.youtube.com/playlist?list=PLaGwJ6zqHsQdIDtgOi1xl53rLg3obsVcf" > tools/playlist.json
 ```
+
+## Pack Examen (monétisation)
+
+Le site propose un **examen blanc chronométré gratuit** (15 questions) et un **Pack Examen** payant à 49 MAD :
+
+- 3 examens blancs de 25 questions (30 min) + 1 révision éclair aléatoire de 20 questions ;
+- 69 questions inédites avec explication (134 questions au total avec les 65 questions officielles) ;
+- 37 flashcards recto-verso, historique des scores et score détaillé par partie ;
+- corrigé avec lien direct vers la diapositive du cours.
+
+### Fichiers ajoutés
+
+```
+js/config.js            Prix, lien de paiement, e-mail de commande (à modifier pour encaisser)
+js/premium-data.js      Banque de questions inédites + flashcards
+js/premium-keys.js      Empreintes SHA-256 des clés valides (public)
+js/exam.js              Moteur d'examen, page Pack Examen, flashcards, activation
+efm-reseau-informatique.html   Page vitrine SEO (EFM M103/M104)
+sitemap.xml, robots.txt
+tools/license.mjs       Générateur de clés d'activation
+tools/licences.local.txt  Clés en clair (CONFIDENTIEL, ignoré par git)
+GROWTH.md               Plan de lancement + textes prêts à publier
+```
+
+### Encaisser les paiements
+
+1. Ouvrir `js/config.js` et renseigner `paymentUrl` avec un lien de paiement (PayPal.me, Gumroad, Lemon Squeezy…) **ou** laisser vide pour utiliser la commande par e-mail (`orderEmail`).
+2. À chaque commande, envoyer les instructions de paiement puis une clé de `tools/licences.local.txt`.
+3. Le client saisit la clé sur `#/premium` : le pack se débloque immédiatement sur son appareil (la clé reste valable sur ses autres appareils).
+
+Générer de nouvelles clés (sans invalider les anciennes) :
+
+```bash
+node tools/license.mjs 50
+```
+
+> Ne jamais publier `tools/licences.local.txt`. Le contrôle des clés est fait côté navigateur
+> (empreintes SHA-256) : c'est une protection contre le partage occasionnel, pas un DRM inviolable.
+
+### Pages
+
+- `#/examen` : examens blancs (1 gratuit, 4 dans le Pack Examen).
+- `#/premium` : présentation du pack, commande et activation d'une clé.
+- `#/fiches` : flashcards (Pack Examen).
+- `efm-reseau-informatique.html` : page SEO « EFM Réseau Informatique M103/M104 ».
 
 ## Raccourcis
 
