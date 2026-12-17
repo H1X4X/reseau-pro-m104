@@ -83,9 +83,10 @@ GROWTH.md               Plan de lancement + textes prêts à publier
 
 ### Encaisser les paiements
 
-1. Ouvrir `js/config.js` et renseigner `paymentUrl` avec un lien de paiement (PayPal.me, Gumroad, Lemon Squeezy…) **ou** laisser vide pour utiliser la commande par e-mail (`orderEmail`).
-2. À chaque commande, envoyer les instructions de paiement puis une clé de `tools/licences.local.txt`.
+1. Le paiement par défaut est le **virement bancaire** : le RIB configuré dans `js/config.js` (`rib`) est affiché sur `#/premium` avec un bouton « Copier ». L'acheteur envoie ensuite sa preuve de paiement par e-mail (`orderEmail`).
+2. À chaque preuve reçue, vérifier le virement puis envoyer une clé de `tools/licences.local.txt`.
 3. Le client saisit la clé sur `#/premium` : le pack se débloque immédiatement sur son appareil (la clé reste valable sur ses autres appareils).
+4. Optionnel : renseigner `paymentUrl` (PayPal.me, Gumroad, Lemon Squeezy…) pour afficher un bouton de paiement en ligne ; il devient prioritaire sur le RIB.
 
 Générer de nouvelles clés (sans invalider les anciennes) :
 

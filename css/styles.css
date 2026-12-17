@@ -882,6 +882,12 @@ html[data-theme="dark"] .hero h1 span { box-shadow: inset 0 -.22em 0 #23252a; }
 .ex-buy { width: 100%; justify-content: center; }
 .ex-order-note { color: var(--muted); font-size: .76rem; line-height: 1.5; }
 .ex-contact-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ex-pay-box { margin: 4px 0 8px; padding: 12px; border: 1px dashed var(--line-strong); border-radius: 6px; background: var(--bg); display: flex; flex-direction: column; gap: 6px; }
+.ex-pay-label { display: flex; align-items: center; gap: 6px; font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 700; color: var(--muted); }
+.ex-pay-label svg { width: 14px; height: 14px; }
+.ex-rib-row { display: flex; align-items: center; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+.ex-rib { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 1rem; font-weight: 700; letter-spacing: .03em; word-break: break-all; user-select: all; -webkit-user-select: all; }
+.ex-bank-name { color: var(--muted); font-size: .76rem; }
 .ex-activated { text-align: center; padding: 6px 0 10px; display: flex; flex-direction: column; gap: 4px; align-items: center; }
 .ex-activated-icon { width: 42px; height: 42px; border-radius: 50%; background: var(--green-soft); color: var(--green); display: grid; place-items: center; margin-bottom: 4px; }
 .ex-activated-icon svg { width: 20px; height: 20px; }

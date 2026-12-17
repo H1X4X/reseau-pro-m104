@@ -14,20 +14,18 @@ Le seul entraînement **examen blanc chronométré + corrigé détaillé** en fr
 
 - Page d'accueil du site avec bloc « Mode examen » et nouveau menu **Examen**.
 - Pages `#/examen`, `#/premium`, `#/fiches`.
-- Paiement : configuration dans `js/config.js`.
-  - Par défaut : bouton **Commander par e-mail** (ouvre un e-mail prérempli vers `orderEmail`).
-  - Dès que vous avez un lien de paiement (PayPal.me, Gumroad, Lemon Squeezy, lien bancaire…), collez-le dans `paymentUrl` puis poussez : le bouton devient **Commander et payer**.
+- Paiement : **virement bancaire** configuré dans `js/config.js` (`rib: '007815000749870030036390'`).
+  - Sur `#/premium`, l'acheteur voit le RIB avec un bouton **Copier**, fait le virement de 49 MAD, puis clique sur **Envoyer ma preuve de paiement** (e-mail prérempli vers `orderEmail`).
+  - Vous recevez l'e-mail, vérifiez le virement, puis envoyez une clé de `tools/licences.local.txt`.
+  - Si vous créez plus tard un lien de paiement en ligne (PayPal.me, Gumroad, Lemon Squeezy…), collez-le dans `paymentUrl` : il devient prioritaire sur le RIB.
 - 100 clés d'activation générées : `tools/licences.local.txt` (**confidentiel**, ignoré par git).
   Les empreintes publiques sont dans `js/premium-keys.js`.
 - Page SEO `efm-reseau-informatique.html`, `sitemap.xml`, `robots.txt`.
 
-## 3. Les 3 seules choses à faire pour encaisser
+## 3. Les 2 seules choses à faire pour encaisser
 
-1. **Choisir un moyen de paiement** et me le donner (ou l'ajouter vous-même dans `js/config.js`) :
-   - le plus simple au Maroc : virement bancaire / CashPlus / Wafacash (envoyez le RIB ou le numéro dans la réponse à la commande) ;
-   - ou un lien de paiement en ligne (PayPal.me, Gumroad, Lemon Squeezy…) si vous avez un compte.
-2. **Répondre aux commandes** : à chaque e-mail reçu, envoyer les instructions de paiement, puis une clé de `tools/licences.local.txt` après réception.
-3. **Partager le lien** dans les groupes WhatsApp / Telegram / Instagram d'étudiants OFPPT (voir textes ci-dessous).
+1. **Répondre aux preuves de paiement** : à chaque e-mail reçu (virement au RIB `007815000749870030036390`), vérifier la réception des 49 MAD puis envoyer une clé de `tools/licences.local.txt`. Ne pas réutiliser deux fois la même clé.
+2. **Partager le lien** dans les groupes WhatsApp / Telegram / Instagram d'étudiants OFPPT (voir textes ci-dessous).
 
 > Facturation possible : le pack est un fichier numérique, pas de stock ni de livraison.
 > 10 ventes = 490 MAD ; 50 ventes = 2 450 MAD. Aucun coût variable.

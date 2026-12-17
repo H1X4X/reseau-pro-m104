@@ -512,9 +512,12 @@
   /* ---------------- Vues : Pack Examen ---------------- */
   function orderHref() {
     if (SHOP.paymentUrl) return SHOP.paymentUrl;
-    const subject = encodeURIComponent('Commande Pack Examen Réseau Pro');
+    const hasRib = !!String(SHOP.rib || '').trim();
+    const subject = encodeURIComponent(hasRib ? 'Preuve de paiement — Pack Examen Réseau Pro' : 'Commande Pack Examen Réseau Pro');
     const body = encodeURIComponent(
-      `Bonjour,\n\nJe souhaite commander le Pack Examen Réseau Pro (${SHOP.price || '49 MAD'}).\n\nNom : \nTéléphone : \nMéthode de paiement souhaitée : \n\nMerci !`
+      hasRib
+        ? `Bonjour,\n\nJe viens d’effectuer le virement de ${SHOP.price || '49 MAD'} pour le Pack Examen Réseau Pro.\n\nNom : \nDate du virement : \nRéférence / numéro de transaction : \n\nLa capture du virement est en pièce jointe.\n\nMerci !`
+        : `Bonjour,\n\nJe souhaite commander le Pack Examen Réseau Pro (${SHOP.price || '49 MAD'}).\n\nNom : \nTéléphone : \nMéthode de paiement souhaitée : \n\nMerci !`
     );
     return `mailto:${SHOP.orderEmail || ''}?subject=${subject}&body=${body}`;
   }
@@ -537,6 +540,7 @@
     const examsCount = EXAMS.filter((e) => e.premium).length;
     const fcCount = (P.flashcards || []).length;
     const payDirect = !!SHOP.paymentUrl;
+    const rib = String(SHOP.rib || '').replace(/\s+/g, '');
     return `<div class="container ex-premium">
       <div class="breadcrumb"><a href="#/">Accueil</a><span class="sep">/</span><a href="#/examen">Examens blancs</a><span class="sep">/</span><span>Pack Examen</span></div>
 
@@ -564,11 +568,25 @@
             <span class="eyebrow">Paiement unique</span>
             <div class="ex-price">${esc(SHOP.price || '49 MAD')}</div>
             <p class="ex-price-note">${esc(SHOP.priceNote || 'Accès à vie · mises à jour incluses')}</p>
-            <a class="btn btn-primary ex-buy" href="${esc(orderHref())}" ${payDirect ? 'target="_blank" rel="noopener"' : ''}>${icon('mail')} ${payDirect ? 'Commander et payer' : 'Commander par e-mail'}</a>
-            <small class="ex-order-note">${payDirect
-              ? 'Après le paiement, envoyez votre preuve de paiement par e-mail pour recevoir votre clé d’activation.'
-              : `Vous recevez les instructions de paiement par e-mail, puis votre clé d’activation dès réception du règlement.`}</small>
-            <div class="ex-contact-links">${contactLinks()}</div>
+            ${rib ? `
+              <div class="ex-pay-box">
+                <span class="ex-pay-label">${icon('file')} Virement bancaire — RIB</span>
+                <div class="ex-rib-row">
+                  <code class="ex-rib" id="ribValue">${esc(rib)}</code>
+                  <button class="btn btn-outline btn-sm" type="button" data-ex="copy-rib" data-rib="${esc(rib)}">Copier</button>
+                </div>
+                ${SHOP.bankName ? `<small class="ex-bank-name">${esc(SHOP.bankName)}</small>` : ''}
+              </div>
+              <a class="btn btn-primary ex-buy" href="${esc(orderHref())}">${icon('mail')} Envoyer ma preuve de paiement</a>
+              <small class="ex-order-note">1. Faites le virement de ${esc(SHOP.price || '49 MAD')} au RIB ci-dessus. 2. Envoyez la capture du virement par e-mail. 3. Recevez votre clé d’activation et débloquez le pack immédiatement.</small>
+              <div class="ex-contact-links">${contactLinks()}</div>
+            ` : `
+              <a class="btn btn-primary ex-buy" href="${esc(orderHref())}" ${payDirect ? 'target="_blank" rel="noopener"' : ''}>${icon('mail')} ${payDirect ? 'Commander et payer' : 'Commander par e-mail'}</a>
+              <small class="ex-order-note">${payDirect
+                ? 'Après le paiement, envoyez votre preuve de paiement par e-mail pour recevoir votre clé d’activation.'
+                : `Vous recevez les instructions de paiement par e-mail, puis votre clé d’activation dès réception du règlement.`}</small>
+              <div class="ex-contact-links">${contactLinks()}</div>
+            `}
           `}
         </div>
       </section>
@@ -597,8 +615,8 @@
       <section class="block ex-steps">
         <div class="section-title"><h2>Comment ça marche</h2><div class="rule"></div></div>
         <ol>
-          <li><strong>Commandez</strong> le pack${payDirect ? ' via le lien de paiement sécurisé' : ' par e-mail'} (paiement unique de ${esc(SHOP.price || '49 MAD')}).</li>
-          <li><strong>Recevez votre clé</strong> d’activation par e-mail après le paiement.</li>
+          <li><strong>Payez ${esc(SHOP.price || '49 MAD')}</strong>${rib ? ` par virement bancaire au RIB <code>${esc(rib)}</code>, puis envoyez la capture du virement par e-mail` : payDirect ? ' via le lien de paiement sécurisé, puis envoyez votre preuve de paiement par e-mail' : ' par e-mail : vous recevez les instructions de paiement en réponse'}.</li>
+          <li><strong>Recevez votre clé</strong> d’activation par e-mail dès réception du paiement.</li>
           <li><strong>Activez-la</strong> sur cette page : les examens et flashcards se débloquent immédiatement, même sur un autre appareil.</li>
         </ol>
       </section>
@@ -608,7 +626,7 @@
         <details><summary>Le pack est-il à jour par rapport au cours ?</summary><p>Oui : les questions sont tirées du support de cours et de la banque officielle, avec un lien vers la diapositive correspondante pour chaque correction. Le pack est mis à jour gratuitement.</p></details>
         <details><summary>Combien de temps ai-je accès ?</summary><p>L’accès est à vie : la clé reste valable et enregistrée sur votre navigateur, sans abonnement.</p></details>
         <details><summary>Puis-je utiliser ma clé sur mon téléphone et mon ordinateur ?</summary><p>Oui, la même clé fonctionne sur tous vos appareils : saisissez-la une fois sur chacun d’eux.</p></details>
-        <details><summary>Comment se passe le paiement ?</summary><p>${payDirect ? 'Le bouton de commande ouvre le lien de paiement. Après paiement, envoyez votre preuve de paiement par e-mail pour recevoir votre clé.' : 'Cliquez sur « Commander par e-mail » : le message est prérempli. Vous recevez en réponse les instructions de paiement (virement, CashPlus ou autre), puis votre clé dès réception.'}</p></details>
+        <details><summary>Comment se passe le paiement ?</summary><p>${rib ? `Faites un virement de ${esc(SHOP.price || '49 MAD')} au RIB <strong>${esc(rib)}</strong> (bouton « Copier » ci-dessus), puis envoyez la capture du virement par e-mail à ${esc(SHOP.orderEmail || 'notre adresse')}. Dès réception du virement, vous recevez votre clé d’activation par e-mail.` : payDirect ? 'Le bouton de commande ouvre le lien de paiement. Après paiement, envoyez votre preuve de paiement par e-mail pour recevoir votre clé.' : 'Cliquez sur « Commander par e-mail » : le message est prérempli. Vous recevez en réponse les instructions de paiement (virement, CashPlus ou autre), puis votre clé dès réception.'}</p></details>
         <details><summary>Les examens gratuits restent-ils accessibles ?</summary><p>Oui, l’examen blanc découverte et tout le cours (QCM, diapositives, vidéos, guide PDF) restent gratuits.</p></details>
       </section>
     </div>`;
@@ -763,12 +781,39 @@
     paint(premiumHTML());
   }
 
+  function fallbackCopyText(text, done) {
+    let ok = false;
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand('copy');
+      ta.remove();
+    } catch { ok = false; }
+    if (ok && done) done();
+  }
+
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-ex]');
     if (!el) return;
     const action = el.dataset.ex;
 
-    if (action === 'start-exam') {
+    if (action === 'copy-rib') {
+      const rib = el.dataset.rib || '';
+      const done = () => {
+        const old = el.textContent;
+        el.textContent = 'Copié ✓';
+        clearTimeout(el._copyTimer);
+        el._copyTimer = setTimeout(() => { if (el.isConnected) el.textContent = old; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rib).then(done).catch(() => fallbackCopyText(rib, done));
+      } else fallbackCopyText(rib, done);
+    } else if (action === 'start-exam') {
       const exam = EXAMS.find((x) => x.id === el.dataset.id);
       if (exam) startExam(exam);
     } else if (action === 'exam-pick') {

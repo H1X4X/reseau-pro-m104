@@ -16,6 +16,11 @@ window.PREMIUM_SHOP = {
      Remplacez-la par une adresse dédiée si vous préférez. */
   orderEmail: 'laazizhabib7@gmail.com',
 
+  /* Virement bancaire : RIB affiché sur la page Pack Examen (laisser vide pour masquer).
+     Les acheteurs font le virement puis envoient leur preuve par e-mail. */
+  rib: '007815000749870030036390',
+  bankName: '',   // facultatif, ex. 'CIH Bank'
+
   /* Coordonnées optionnelles affichées sur la page (laisser vide pour masquer) */
   whatsapp: '',   // ex. '+2126XXXXXXXX' ou 'https://wa.me/2126XXXXXXXX'
   instagram: ''   // ex. 'https://instagram.com/mon_compte'
